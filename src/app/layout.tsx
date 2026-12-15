@@ -7,6 +7,7 @@ import CustomCursor from "@/components/CustomCursor";
 import SmoothScroll from "@/components/SmoothScroll";
 import ScrollProgress from "@/components/ScrollProgress";
 import AIChatbot from "@/components/AIChatbot";
+import DeviceTierClass from "@/components/DeviceTierClass";
 
 export const metadata: Metadata = {
   title: {
@@ -61,6 +62,7 @@ export default function RootLayout({
       className={`${jakarta.variable} ${jetbrains.variable}`}
     >
       <body className="min-h-screen bg-ink font-sans text-paper antialiased">
+        <DeviceTierClass />
         <SmoothScroll />
         <ScrollProgress />
         <CustomCursor />

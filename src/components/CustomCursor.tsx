@@ -16,7 +16,6 @@ export default function CustomCursor() {
     const target = { ...dot };
     let hovering = false;
     let pressing = false;
-    let raf = 0;
 
     const onMove = (e: MouseEvent) => {
       target.x = e.clientX;
@@ -27,12 +26,42 @@ export default function CustomCursor() {
       );
       if (dotRef.current) dotRef.current.style.opacity = "1";
       if (ringRef.current) ringRef.current.style.opacity = "1";
+      wake();
     };
-    const onDown = () => (pressing = true);
-    const onUp = () => (pressing = false);
+    const onDown = () => {
+      pressing = true;
+      wake();
+    };
+    const onUp = () => {
+      pressing = false;
+      wake();
+    };
     const onLeave = () => {
       if (dotRef.current) dotRef.current.style.opacity = "0";
       if (ringRef.current) ringRef.current.style.opacity = "0";
+    };
+
+    let rafId = 0;
+    let hoverState = false;
+    let pressState = false;
+    let lastDot = "";
+
+    const apply = () => {
+      const d = dotRef.current;
+      const r = ringRef.current;
+      if (d) {
+        const t = `translate3d(${dot.x - 4}px, ${dot.y - 4}px, 0)`;
+        if (t !== lastDot) {
+          d.style.transform = t;
+          lastDot = t;
+        }
+      }
+      if (r) {
+        const scale = hovering ? 2.2 : pressing ? 0.75 : 1;
+        r.style.transform = `translate3d(${ring.x - 18}px, ${ring.y - 18}px, 0) scale(${scale})`;
+        r.style.borderColor = hovering ? "rgba(34,211,238,0.9)" : "rgba(148,163,184,0.55)";
+        r.style.backgroundColor = hovering ? "rgba(34,211,238,0.12)" : "transparent";
+      }
     };
 
     const tick = () => {
@@ -40,23 +69,34 @@ export default function CustomCursor() {
       dot.y += (target.y - dot.y) * 0.55;
       ring.x += (target.x - ring.x) * 0.16;
       ring.y += (target.y - ring.y) * 0.16;
+      apply();
 
-      if (dotRef.current) {
-        dotRef.current.style.transform = `translate3d(${dot.x - 4}px, ${dot.y - 4}px, 0)`;
+      const settled =
+        Math.abs(target.x - dot.x) < 0.05 &&
+        Math.abs(target.y - dot.y) < 0.05 &&
+        Math.abs(target.x - ring.x) < 0.05 &&
+        Math.abs(target.y - ring.y) < 0.05 &&
+        hovering === hoverState &&
+        pressing === pressState;
+
+      if (settled) {
+        dot.x = ring.x = target.x;
+        dot.y = ring.y = target.y;
+        apply();
+        hoverState = hovering;
+        pressState = pressing;
+        rafId = 0;
+        return;
       }
-      if (ringRef.current) {
-        const scale = hovering ? 2.2 : pressing ? 0.75 : 1;
-        ringRef.current.style.transform = `translate3d(${ring.x - 18}px, ${ring.y - 18}px, 0) scale(${scale})`;
-        ringRef.current.style.borderColor = hovering
-          ? "rgba(34,211,238,0.9)"
-          : "rgba(148,163,184,0.55)";
-        ringRef.current.style.backgroundColor = hovering
-          ? "rgba(34,211,238,0.12)"
-          : "transparent";
-      }
-      raf = requestAnimationFrame(tick);
+      rafId = requestAnimationFrame(tick);
     };
-    raf = requestAnimationFrame(tick);
+
+    const wake = () => {
+      if (rafId) return;
+      hoverState = hovering;
+      pressState = pressing;
+      rafId = requestAnimationFrame(tick);
+    };
 
     window.addEventListener("mousemove", onMove, { passive: true });
     window.addEventListener("mousedown", onDown);
@@ -64,7 +104,7 @@ export default function CustomCursor() {
     document.addEventListener("mouseleave", onLeave);
 
     return () => {
-      cancelAnimationFrame(raf);
+      cancelAnimationFrame(rafId);
       document.documentElement.classList.remove("has-custom-cursor");
       window.removeEventListener("mousemove", onMove);
       window.removeEventListener("mousedown", onDown);

@@ -4,6 +4,9 @@ import { Canvas, useFrame } from "@react-three/fiber";
 import { Float, Grid, OrbitControls, Sparkles } from "@react-three/drei";
 import { useMemo, useRef } from "react";
 import * as THREE from "three";
+import { useInView } from "@/hooks/useInView";
+import { getDeviceTier } from "@/lib/device";
+import FrameLimiter from "@/components/FrameLimiter";
 
 function KnotBack() {
   const ref = useRef<THREE.Mesh>(null);
@@ -14,13 +17,13 @@ function KnotBack() {
   });
   return (
     <mesh ref={ref} position={[0, 0, -2.6]}>
-      <torusKnotGeometry args={[2.9, 0.2, 160, 12]} />
+      <torusKnotGeometry args={[2.9, 0.2, 96, 8]} />
       <meshBasicMaterial color="#0e7490" wireframe transparent opacity={0.16} />
     </mesh>
   );
 }
 
-function DotCore() {
+function DotCore({ low }: { low: boolean }) {
   const group = useRef<THREE.Group>(null);
   const inner = useRef<THREE.Mesh>(null);
   const wire = useRef<THREE.Mesh>(null);
@@ -82,7 +85,7 @@ function DotCore() {
   return (
     <group ref={group}>
       <mesh ref={inner}>
-        <sphereGeometry args={[0.85, 48, 48]} />
+        <sphereGeometry args={[0.85, 32, 32]} />
         <meshStandardMaterial
           color="#082a3d"
           emissive="#0891b2"
@@ -98,18 +101,18 @@ function DotCore() {
       </mesh>
 
       <mesh ref={ringA} rotation={[Math.PI / 2.2, 0.2, 0]}>
-        <torusGeometry args={[2.35, 0.012, 12, 120]} />
+        <torusGeometry args={[2.35, 0.012, 8, 80]} />
         <meshBasicMaterial color="#22d3ee" transparent opacity={0.65} />
       </mesh>
       <mesh ref={ringB} rotation={[Math.PI / 3, 0.6, 0]}>
-        <torusGeometry args={[2.8, 0.01, 12, 120]} />
+        <torusGeometry args={[2.8, 0.01, 8, 80]} />
         <meshBasicMaterial color="#38bdf8" transparent opacity={0.35} />
       </mesh>
 
       {orbiters.map((o, i) => (
         <Float key={i} speed={2} rotationIntensity={0.4} floatIntensity={0.9}>
           <mesh position={o.pos}>
-            <sphereGeometry args={[o.r, 20, 20]} />
+            <sphereGeometry args={[o.r, 12, 12]} />
             <meshBasicMaterial color="#67e8f9" />
           </mesh>
         </Float>
@@ -146,37 +149,45 @@ function DotCore() {
         </Float>
       ))}
 
-      <Sparkles count={80} scale={7} size={2.2} speed={0.35} color="#22d3ee" opacity={0.7} />
+      {!low && (
+        <Sparkles count={40} scale={7} size={2.2} speed={0.35} color="#22d3ee" opacity={0.7} />
+      )}
     </group>
   );
 }
 
 export default function Hero3D() {
+  const [ref, inView] = useInView<HTMLDivElement>("120px");
+  const low = getDeviceTier() === "low";
   return (
-    <div className="h-full w-full">
+    <div ref={ref} className="h-full w-full">
       <Canvas
-        dpr={[1, 1.5]}
+        frameloop={!inView ? "never" : low ? "demand" : "always"}
+        dpr={low ? 0.7 : [1, 1.5]}
         camera={{ position: [0, 0.5, 6.6], fov: 44 }}
-        gl={{ alpha: true, antialias: true, powerPreference: "high-performance" }}
+        gl={{ alpha: true, antialias: !low, powerPreference: "high-performance" }}
       >
+        {low && inView && <FrameLimiter fps={30} />}
         <ambientLight intensity={0.5} />
         <pointLight position={[4, 4, 4]} intensity={40} color="#22d3ee" />
         <pointLight position={[-4, -3, -2]} intensity={25} color="#0ea5e9" />
         <KnotBack />
-        <DotCore />
-        <Grid
-          position={[0, -2.35, 0]}
-          args={[10, 10]}
-          cellSize={0.6}
-          cellThickness={0.5}
-          cellColor="#0e7490"
-          sectionSize={3}
-          sectionThickness={0.8}
-          sectionColor="#22d3ee"
-          fadeDistance={15}
-          fadeStrength={1.5}
-          infiniteGrid
-        />
+        <DotCore low={low} />
+        {!low && (
+          <Grid
+            position={[0, -2.35, 0]}
+            args={[10, 10]}
+            cellSize={0.6}
+            cellThickness={0.5}
+            cellColor="#0e7490"
+            sectionSize={3}
+            sectionThickness={0.8}
+            sectionColor="#22d3ee"
+            fadeDistance={15}
+            fadeStrength={1.5}
+            infiniteGrid
+          />
+        )}
         <OrbitControls
           makeDefault
           enablePan={false}

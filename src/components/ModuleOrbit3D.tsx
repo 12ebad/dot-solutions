@@ -7,6 +7,9 @@ import { useRouter } from "next/navigation";
 import * as THREE from "three";
 import { ArrowUpRight, Move3D } from "lucide-react";
 import { modules } from "@/lib/data";
+import { useInView } from "@/hooks/useInView";
+import { getDeviceTier } from "@/lib/device";
+import FrameLimiter from "@/components/FrameLimiter";
 
 const palette = [
   "#22d3ee",
@@ -43,7 +46,7 @@ function Core() {
   return (
     <group>
       <mesh ref={sphere}>
-        <sphereGeometry args={[0.6, 40, 40]} />
+        <sphereGeometry args={[0.6, 28, 28]} />
         <meshStandardMaterial
           color="#082a3d"
           emissive="#0891b2"
@@ -57,7 +60,7 @@ function Core() {
         <meshBasicMaterial color="#22d3ee" wireframe transparent opacity={0.35} />
       </mesh>
       <mesh ref={ring} rotation={[Math.PI / 2.4, 0.2, 0]}>
-        <torusGeometry args={[1.85, 0.012, 10, 120]} />
+        <torusGeometry args={[1.85, 0.012, 8, 80]} />
         <meshBasicMaterial color="#22d3ee" transparent opacity={0.5} />
       </mesh>
     </group>
@@ -135,7 +138,7 @@ function ModuleNode({
           />
         </mesh>
         <mesh scale={0.16}>
-          <sphereGeometry args={[1, 14, 14]} />
+          <sphereGeometry args={[1, 10, 10]} />
           <meshBasicMaterial color="#ffffff" />
         </mesh>
       </group>
@@ -147,10 +150,12 @@ function OrbitScene({
   hovered,
   onHover,
   onSelect,
+  low,
 }: {
   hovered: string | null;
   onHover: (id: string | null) => void;
   onSelect: (id: string) => void;
+  low: boolean;
 }) {
   return (
     <>
@@ -171,10 +176,12 @@ function OrbitScene({
         />
       ))}
       <mesh rotation={[Math.PI / 2.6, 0, 0]}>
-        <torusGeometry args={[3.15, 0.008, 8, 160]} />
+        <torusGeometry args={[3.15, 0.008, 6, 96]} />
         <meshBasicMaterial color="#22d3ee" transparent opacity={0.25} />
       </mesh>
-      <Sparkles count={70} scale={9} size={2} speed={0.3} color="#22d3ee" opacity={0.6} />
+      {!low && (
+        <Sparkles count={32} scale={9} size={2} speed={0.3} color="#22d3ee" opacity={0.6} />
+      )}
       <OrbitControls
         makeDefault
         target={[0, 0, 0]}
@@ -199,6 +206,8 @@ export default function ModuleOrbit3D() {
   const activeIndex = modules.findIndex((m) => m.id === hovered);
 
   const open = (id: string) => router.push(`/features#${id}`);
+  const [canvasRef, inView, seen] = useInView<HTMLDivElement>("400px");
+  const low = getDeviceTier() === "low";
 
   return (
     <div className="glass relative overflow-hidden rounded-[32px]">
@@ -209,14 +218,21 @@ export default function ModuleOrbit3D() {
 
       <div className="relative grid lg:grid-cols-5">
         {/* Canvas */}
-        <div className="relative order-1 h-[340px] sm:h-[430px] lg:order-2 lg:col-span-3 lg:h-[560px]">
-          <Canvas
-            dpr={[1, 1.5]}
-            camera={{ position: [0, 2.2, 7.8], fov: 42 }}
-            gl={{ alpha: true, antialias: true, powerPreference: "high-performance" }}
-          >
-            <OrbitScene hovered={hovered} onHover={setHovered} onSelect={open} />
-          </Canvas>
+        <div
+          ref={canvasRef}
+          className="relative order-1 h-[340px] sm:h-[430px] lg:order-2 lg:col-span-3 lg:h-[560px]"
+        >
+          {seen && (
+            <Canvas
+              frameloop={!inView ? "never" : low ? "demand" : "always"}
+              dpr={low ? 0.7 : [1, 1.5]}
+              camera={{ position: [0, 2.2, 7.8], fov: 42 }}
+              gl={{ alpha: true, antialias: !low, powerPreference: "high-performance" }}
+            >
+              {low && inView && <FrameLimiter fps={30} />}
+              <OrbitScene hovered={hovered} onHover={setHovered} onSelect={open} low={low} />
+            </Canvas>
+          )}
 
           <div className="pointer-events-none absolute left-4 top-4 sm:left-6 sm:top-6">
             <div className="glass inline-flex items-center gap-2 rounded-full px-3.5 py-2 text-[11px] font-medium text-paper shadow-glow-sm">

@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
+import { getDeviceTier } from "@/lib/device";
 
 type Particle = { x: number; y: number; vx: number; vy: number; r: number };
 
@@ -20,14 +21,16 @@ export default function ParticleField({
     if (!ctx) return;
 
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const low = getDeviceTier() === "low";
     let width = 0;
     let height = 0;
     let particles: Particle[] = [];
     let raf = 0;
+    let visible = true;
     const mouse = { x: -9999, y: -9999 };
 
     const resize = () => {
-      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const dpr = low ? 1 : Math.min(window.devicePixelRatio || 1, 1.5);
       const rect = canvas.getBoundingClientRect();
       width = rect.width;
       height = rect.height;
@@ -35,7 +38,7 @@ export default function ParticleField({
       canvas.height = height * dpr;
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
-      const count = Math.min(140, Math.max(36, Math.floor(width * height * density)));
+      const count = Math.min(low ? 56 : 90, Math.max(24, Math.floor(width * height * density)));
       particles = Array.from({ length: count }, () => ({
         x: Math.random() * width,
         y: Math.random() * height,
@@ -97,15 +100,35 @@ export default function ParticleField({
         }
       }
 
-      raf = requestAnimationFrame(draw);
+      raf = visible ? requestAnimationFrame(draw) : 0;
+    };
+
+    const start = () => {
+      if (!raf) raf = requestAnimationFrame(draw);
+    };
+    const stop = () => {
+      cancelAnimationFrame(raf);
+      raf = 0;
     };
 
     resize();
     if (reduced) {
       draw();
-      cancelAnimationFrame(raf);
     } else {
-      raf = requestAnimationFrame(draw);
+      start();
+    }
+
+    let observer: IntersectionObserver | null = null;
+    if (!reduced && typeof IntersectionObserver !== "undefined") {
+      observer = new IntersectionObserver(
+        ([entry]) => {
+          visible = entry.isIntersecting;
+          if (visible) start();
+          else stop();
+        },
+        { rootMargin: "80px" },
+      );
+      observer.observe(canvas);
     }
 
     window.addEventListener("resize", resize);
@@ -113,7 +136,8 @@ export default function ParticleField({
     window.addEventListener("mouseout", onLeave);
 
     return () => {
-      cancelAnimationFrame(raf);
+      stop();
+      observer?.disconnect();
       window.removeEventListener("resize", resize);
       window.removeEventListener("mousemove", onMouse);
       window.removeEventListener("mouseout", onLeave);

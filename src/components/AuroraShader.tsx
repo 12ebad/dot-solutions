@@ -1,5 +1,6 @@
 "use client";
 
+import { getDeviceTier } from "@/lib/device";
 import { useEffect, useRef } from "react";
 
 const VERT = `
@@ -130,9 +131,10 @@ export default function AuroraShader({ className = "" }: { className?: string })
     let started = performance.now();
     const mouse = { x: 0.5, y: 0.5 };
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const low = getDeviceTier() === "low";
 
     const resize = () => {
-      const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+      const dpr = low ? 0.5 : Math.min(window.devicePixelRatio || 1, 1.25);
       const rect = canvas.getBoundingClientRect();
       width = Math.max(1, Math.floor(rect.width * dpr));
       height = Math.max(1, Math.floor(rect.height * dpr));
@@ -149,8 +151,12 @@ export default function AuroraShader({ className = "" }: { className?: string })
       gl.drawArrays(gl.TRIANGLES, 0, 3);
     };
 
+    let last = 0;
     const loop = (now: number) => {
-      render(now);
+      if (!low || now - last >= 1000 / 25) {
+        last = now;
+        render(now);
+      }
       raf = requestAnimationFrame(loop);
     };
 
