@@ -14,13 +14,11 @@ import {
   FileCheck2,
   GraduationCap,
   Layers,
-  LayoutGrid,
   Lock,
   Play,
   Quote,
   Rocket,
   ShieldCheck,
-  Smartphone,
   Sparkles,
   Star,
   Users,
@@ -56,83 +54,7 @@ const marqueeItems = [
   "White-label",
 ];
 
-const lifecycle = [
-  {
-    step: "01",
-    title: "Enrol",
-    text: "Admissions, class placement, guardian details and a student ID card, all from one record.",
-    icon: GraduationCap,
-  },
-  {
-    step: "02",
-    title: "Operate",
-    text: "Attendance, timetable, diary, lesson plans, assignments and announcements for the school day.",
-    icon: CalendarCheck,
-  },
-  {
-    step: "03",
-    title: "Collect",
-    text: "Invoices, fee desk receipts, concessions, refunds, reminders and collection reports.",
-    icon: Wallet,
-  },
-  {
-    step: "04",
-    title: "Account",
-    text: "Balanced ledger entries, payroll, purchasing, bank reconciliation and the reports behind them.",
-    icon: FileCheck2,
-  },
-];
 
-const portals = [
-  {
-    role: "Student & parent",
-    title: "The school day, at home.",
-    text: "Results, attendance, fees, timetable, syllabus and the daily diary, on a phone.",
-    points: [
-      "Published report cards and results",
-      "Attendance and fee status",
-      "Diary, syllabus and announcements",
-    ],
-    chips: [
-      { label: "Attendance this term", value: "Present" },
-      { label: "Latest result", value: "Published" },
-      { label: "Fee balance", value: "Clear" },
-    ],
-    icon: Smartphone,
-  },
-  {
-    role: "Teacher",
-    title: "The class, without the paperwork.",
-    text: "Class lists, attendance, timetable, diary, lesson plans, assignments and payslips in one workspace.",
-    points: [
-      "Mark attendance from the class screen",
-      "Publish diary, homework and syllabus",
-      "View schedule and payslip",
-    ],
-    chips: [
-      { label: "Class 7-B", value: "Attendance" },
-      { label: "Diary", value: "Published" },
-      { label: "Next period", value: "Mathematics" },
-    ],
-    icon: LayoutGrid,
-  },
-  {
-    role: "Admin & finance",
-    title: "The school, with the numbers attached.",
-    text: "Fee desk, payroll, purchasing, ledger, budgets, close and the reports that answer the board's questions.",
-    points: [
-      "Role based staff access",
-      "Fee desk and receipt printing",
-      "Statements and audit reports",
-    ],
-    chips: [
-      { label: "Fee desk", value: "Open" },
-      { label: "Payroll run", value: "Approved" },
-      { label: "Ledger", value: "Balanced" },
-    ],
-    icon: ShieldCheck,
-  },
-];
 
 const security = [
   {
@@ -293,6 +215,302 @@ function JourneyPreview({ title, accent, soft }: { title: string; accent: string
       <div className="mt-2 flex items-center justify-between text-[10px]">
         <span className="text-[#5A6B7C]">Entries balanced</span>
         <span className="font-semibold" style={{ color: accent }}>100%</span>
+      </div>
+    </div>
+  );
+}
+
+type RoleKey = "parent" | "teacher" | "admin";
+
+type RoleConfig = {
+  key: RoleKey;
+  tab: string;
+  role: string;
+  title: string;
+  accent: string;
+  soft: string;
+  softDeep: string;
+  device: "phone" | "laptop";
+  points: string[];
+  screenTitle: string;
+  screenRows: { label: string; value: string }[];
+  deny: string;
+};
+
+function RoleSwitcher() {
+  const roles: RoleConfig[] = [
+    {
+      key: "parent",
+      tab: "Student & Parent",
+      role: "Student & parent",
+      title: "The school day, at home.",
+      accent: "#1BA0B0",
+      soft: "#E6F7F9",
+      softDeep: "#D7EFF2",
+      device: "phone",
+      points: [
+        "Published report cards and results",
+        "Attendance and fee status",
+        "Diary, syllabus and announcements",
+      ],
+      screenTitle: "Parent portal",
+      screenRows: [
+        { label: "Attendance This Term", value: "Present" },
+        { label: "Latest Report", value: "Published" },
+        { label: "Fee Balance", value: "Clear" },
+      ],
+      deny: "Payroll",
+    },
+    {
+      key: "teacher",
+      tab: "Teacher",
+      role: "Teacher",
+      title: "The class, without the paperwork.",
+      accent: "#4A90E2",
+      soft: "#EAF2FF",
+      softDeep: "#DCE9FF",
+      device: "phone",
+      points: [
+        "Mark attendance",
+        "Publish diary",
+        "View schedule and payslip",
+      ],
+      screenTitle: "Teacher portal",
+      screenRows: [
+        { label: "Class 7-B", value: "Attendance" },
+        { label: "Diary", value: "Published" },
+        { label: "Next period", value: "Mathematics" },
+      ],
+      deny: "Chart of Accounts",
+    },
+    {
+      key: "admin",
+      tab: "Admin & Finance",
+      role: "Admin & finance",
+      title: "The school, with the numbers attached.",
+      accent: "#9B59B6",
+      soft: "#F4EEFA",
+      softDeep: "#EAE0F5",
+      device: "laptop",
+      points: [
+        "Role based staff access",
+        "Fee desk and receipt printing",
+        "Statements and audit reports",
+      ],
+      screenTitle: "Admin console",
+      screenRows: [
+        { label: "Fee Desk", value: "Open" },
+        { label: "Payroll", value: "Approved" },
+        { label: "Ledger", value: "Balanced" },
+      ],
+      deny: "Payroll",
+    },
+  ];
+
+  const [active, setActive] = useState<RoleKey>("parent");
+  const [showLock, setShowLock] = useState(false);
+  const role = roles.find((r) => r.key === active)!;
+
+  return (
+    <div
+      className="mt-12 overflow-hidden rounded-[24px] border p-4 sm:p-6 lg:p-8"
+      style={{
+        backgroundColor: "#EEF2F6",
+        borderColor: "rgba(10,42,74,0.08)",
+        boxShadow: "0 1px 2px rgba(10,42,74,0.04), 0 24px 60px -28px rgba(10,42,74,0.2)",
+      }}
+    >
+      <div className="flex flex-wrap justify-center gap-3">
+        {roles.map((r) => {
+          const isActive = r.key === active;
+          return (
+            <button
+              key={r.key}
+              type="button"
+              onClick={() => {
+                setActive(r.key);
+                setShowLock(false);
+              }}
+              className="rounded-full px-5 py-3 text-sm font-semibold transition-all duration-300"
+              style={{
+                backgroundColor: isActive ? r.accent : "#FFFFFF",
+                color: isActive ? "#FFFFFF" : "#0A2A4A",
+                boxShadow: isActive
+                  ? `0 12px 28px -12px ${r.accent}99, 0 0 0 1px ${r.accent}`
+                  : "0 1px 2px rgba(10,42,74,0.05)",
+                transform: isActive ? "translateY(-1px)" : "translateY(0px)",
+              }}
+            >
+              {r.tab}
+            </button>
+          );
+        })}
+      </div>
+
+      <div className="mt-8 grid grid-cols-1 items-center gap-8 lg:grid-cols-2">
+        <AnimatePresence mode="wait">
+          <motion.div
+            key={role.key + "-text"}
+            initial={{ opacity: 0, x: -18 }}
+            animate={{ opacity: 1, x: 0 }}
+            exit={{ opacity: 0, x: 18 }}
+            transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
+            className="min-w-0"
+          >
+            <span
+              className="inline-flex items-center gap-2 rounded-full px-3 py-1.5 text-[11px] font-semibold uppercase tracking-[0.14em]"
+              style={{ backgroundColor: "#FFFFFF", color: role.accent, boxShadow: "0 1px 2px rgba(10,42,74,0.06)" }}
+            >
+              <span className="h-2 w-2 rounded-full" style={{ backgroundColor: role.accent }} />
+              {role.role}
+            </span>
+            <h3 className="mt-5 text-3xl font-extrabold tracking-tight text-balance sm:text-4xl" style={{ color: "#0A2A4A" }}>
+              {role.title}
+            </h3>
+            <p className="mt-4 max-w-lg text-[15px] leading-relaxed" style={{ color: "#5A6B7C" }}>
+              {role.key === "parent"
+                ? "Results, attendance, fees, timetable, syllabus and the daily diary, on a phone."
+                : role.key === "teacher"
+                  ? "Attendance, diary, schedule and payslip in one clean workspace built for the classroom."
+                  : "Finance, payroll, reports and access controls, tied to the same school record."}
+            </p>
+            <ul className="mt-6 space-y-3">
+              {role.points.map((pt) => (
+                <li key={pt} className="flex items-start gap-3 text-[14px]" style={{ color: "#0A2A4A" }}>
+                  <span
+                    className="mt-0.5 grid h-5 w-5 shrink-0 place-items-center rounded-full"
+                    style={{ backgroundColor: role.softDeep, color: role.accent }}
+                  >
+                    <CheckCircle2 size={13} />
+                  </span>
+                  {pt}
+                </li>
+              ))}
+            </ul>
+
+            <button
+              type="button"
+              onClick={() => setShowLock((v) => !v)}
+              className="mt-7 inline-flex items-center gap-2 text-sm font-semibold transition-colors duration-200"
+              style={{ color: role.accent }}
+            >
+              {showLock ? "Hide privacy demo" : "Try to see what Parent CANNOT see"}
+              <ArrowRight size={15} className="transition-transform duration-200" style={{ transform: showLock ? "rotate(90deg)" : "none" }} />
+            </button>
+
+            <AnimatePresence initial={false}>
+              {showLock && (
+                <motion.div
+                  initial={{ opacity: 0, y: 10, height: 0 }}
+                  animate={{ opacity: 1, y: 0, height: "auto" }}
+                  exit={{ opacity: 0, y: 10, height: 0 }}
+                  transition={{ duration: 0.3 }}
+                  className="overflow-hidden"
+                >
+                  <div
+                    className="mt-4 flex items-center gap-4 rounded-2xl border bg-white p-4"
+                    style={{ borderColor: `${role.accent}33`, boxShadow: "0 10px 28px -18px rgba(10,42,74,0.25)" }}
+                  >
+                    <span className="grid h-11 w-11 shrink-0 place-items-center rounded-2xl" style={{ backgroundColor: role.soft, color: role.accent }}>
+                      <Lock size={20} />
+                    </span>
+                    <div className="min-w-0">
+                      <p className="text-sm font-semibold" style={{ color: "#0A2A4A" }}>
+                        {role.deny} — Locked for {role.role}
+                      </p>
+                      <p className="mt-1 text-[12px] leading-relaxed" style={{ color: "#5A6B7C" }}>
+                        Access follows the role. A parent should not see payroll. A teacher should not see chart of accounts.
+                      </p>
+                    </div>
+                    <span className="ml-auto hidden rounded-full px-2.5 py-1 text-[10px] font-bold tracking-[0.1em] sm:inline-flex" style={{ backgroundColor: role.soft, color: role.accent }}>
+                      LOCKED
+                    </span>
+                  </div>
+                </motion.div>
+              )}
+            </AnimatePresence>
+          </motion.div>
+        </AnimatePresence>
+
+        <AnimatePresence mode="wait">
+          <motion.div
+            key={role.key + "-device"}
+            initial={{ opacity: 0, x: 24, scale: 0.98 }}
+            animate={{ opacity: 1, x: 0, scale: 1 }}
+            exit={{ opacity: 0, x: -24, scale: 0.98 }}
+            transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
+            className="flex min-w-0 justify-center"
+          >
+            <div
+              className="w-full rounded-[32px] p-5 sm:p-7"
+              style={{
+                background: `linear-gradient(180deg, ${role.soft} 0%, #FFFFFF 100%)`,
+                border: `1px solid ${role.accent}22`,
+              }}
+            >
+              {role.device === "phone" ? (
+                <div className="mx-auto max-w-[280px] rounded-[36px] border-[6px] border-[#0A2A4A] bg-white p-3 shadow-[0_24px_60px_-20px_rgba(10,42,74,0.35)]">
+                  <div className="mx-auto mb-4 h-1.5 w-16 rounded-full bg-[#0A2A4A]/15" />
+                  <div className="flex items-center justify-between rounded-2xl px-3 py-2" style={{ backgroundColor: role.soft }}>
+                    <div>
+                      <p className="text-[9px] font-semibold uppercase tracking-[0.14em]" style={{ color: role.accent }}>{role.screenTitle}</p>
+                      <p className="mt-0.5 text-[12px] font-bold text-[#0A2A4A]">Ayesha Khan</p>
+                    </div>
+                    <span className="grid h-8 w-8 place-items-center rounded-full text-[10px] font-bold text-white" style={{ backgroundColor: role.accent }}>AK</span>
+                  </div>
+                  <div className="mt-3 space-y-2.5">
+                    {role.screenRows.map((row) => (
+                      <div key={row.label} className="flex items-center justify-between rounded-2xl border border-[#EEF2F6] bg-white px-3 py-3">
+                        <span className="text-[11px] text-[#5A6B7C]">{row.label}</span>
+                        <span className="rounded-full px-2.5 py-1 text-[10px] font-semibold" style={{ backgroundColor: role.soft, color: role.accent }}>
+                          {row.value}
+                        </span>
+                      </div>
+                    ))}
+                  </div>
+                  <div className="mt-4 rounded-2xl px-3 py-3 text-white" style={{ backgroundColor: role.accent }}>
+                    <p className="text-[9px] uppercase tracking-[0.14em] text-white/80">Role access</p>
+                    <p className="mt-1 text-[12px] font-semibold">Only what {role.role.toLowerCase()} needs</p>
+                  </div>
+                </div>
+              ) : (
+                <div className="mx-auto max-w-[520px]">
+                  <div className="rounded-t-[20px] border border-b-0 border-[#0A2A4A]/15 bg-[#0A2A4A] px-4 py-3">
+                    <div className="flex items-center gap-2">
+                      <span className="h-2.5 w-2.5 rounded-full bg-white/25" />
+                      <span className="h-2.5 w-2.5 rounded-full bg-white/25" />
+                      <span className="h-2.5 w-2.5 rounded-full bg-white/25" />
+                      <span className="ml-3 text-[10px] font-medium text-white/60">{role.screenTitle}</span>
+                    </div>
+                  </div>
+                  <div className="rounded-b-[20px] border border-[#0A2A4A]/10 bg-white p-4 shadow-[0_24px_60px_-20px_rgba(10,42,74,0.28)] sm:p-5">
+                    <div className="flex flex-wrap gap-3">
+                      {role.screenRows.map((row) => (
+                        <div key={row.label} className="min-w-[140px] flex-1 rounded-2xl border border-[#EEF2F6] p-4" style={{ backgroundColor: role.soft }}>
+                          <p className="text-[11px] text-[#5A6B7C]">{row.label}</p>
+                          <p className="mt-2 text-lg font-bold" style={{ color: "#0A2A4A" }}>{row.value}</p>
+                          <div className="mt-3 h-1.5 overflow-hidden rounded-full bg-white">
+                            <div className="h-full w-[82%] rounded-full" style={{ backgroundColor: role.accent }} />
+                          </div>
+                        </div>
+                      ))}
+                    </div>
+                    <div className="mt-4 flex items-center justify-between rounded-2xl px-4 py-3" style={{ backgroundColor: "#0A2A4A" }}>
+                      <div>
+                        <p className="text-[9px] uppercase tracking-[0.14em] text-white/60">Access control</p>
+                        <p className="mt-1 text-[12px] font-semibold text-white">Role based staff access</p>
+                      </div>
+                      <span className="rounded-full px-3 py-1 text-[10px] font-semibold" style={{ backgroundColor: `${role.accent}33`, color: "#FFFFFF" }}>
+                        Active
+                      </span>
+                    </div>
+                  </div>
+                  <div className="mx-auto h-3 w-28 rounded-b-xl bg-[#0A2A4A]/15" />
+                </div>
+              )}
+            </div>
+          </motion.div>
+        </AnimatePresence>
       </div>
     </div>
   );
@@ -933,43 +1151,7 @@ export default function HomePage() {
           />
         </Reveal>
 
-        <div className="mt-12 grid grid-cols-1 gap-4 lg:grid-cols-3">
-          {portals.map((p, i) => {
-            const Icon = p.icon;
-            return (
-              <Reveal key={p.role} delay={i * 0.1}>
-                <TiltCard className="h-full rounded-3xl" intensity={6}>
-                  <div className="glass flex h-full flex-col rounded-3xl p-6">
-                    <div className="flex items-center gap-2 text-[11px] font-semibold uppercase tracking-wider text-cyan">
-                      <Icon size={14} /> {p.role}
-                    </div>
-                    <h3 className="mt-3 text-xl font-bold text-paper">{p.title}</h3>
-                    <p className="mt-2 text-[13px] leading-relaxed text-mist">{p.text}</p>
-                    <ul className="mt-4 space-y-2">
-                      {p.points.map((pt) => (
-                        <li key={pt} className="flex items-start gap-2 text-[13px] text-paper/90">
-                          <CheckCircle2 size={15} className="mt-0.5 shrink-0 text-cyan" />
-                          {pt}
-                        </li>
-                      ))}
-                    </ul>
-                    <div className="mt-6 space-y-2 rounded-2xl border border-line/60 bg-ink/50 p-3.5">
-                      {p.chips.map((c) => (
-                        <div
-                          key={c.label}
-                          className="flex items-center justify-between rounded-lg bg-surface/70 px-3 py-2 text-[11px]"
-                        >
-                          <span className="text-mist">{c.label}</span>
-                          <span className="font-medium text-cyan">{c.value}</span>
-                        </div>
-                      ))}
-                    </div>
-                  </div>
-                </TiltCard>
-              </Reveal>
-            );
-          })}
-        </div>
+        <RoleSwitcher />
       </section>
 
       {/* SECURITY */}
