@@ -2,7 +2,8 @@
 
 import dynamic from "next/dynamic";
 import Link from "next/link";
-import { motion } from "framer-motion";
+import { AnimatePresence, motion } from "framer-motion";
+import { useRef, useState } from "react";
 import {
   ArrowRight,
   ArrowUpRight,
@@ -12,14 +13,17 @@ import {
   Database,
   FileCheck2,
   GraduationCap,
+  Layers,
   LayoutGrid,
   Lock,
   Play,
   Quote,
+  Rocket,
   ShieldCheck,
   Smartphone,
   Sparkles,
   Star,
+  Users,
   Wallet,
   Zap,
 } from "lucide-react";
@@ -173,6 +177,413 @@ const testimonials = [
     school: "Campus, Islamabad",
   },
 ];
+
+type StatItem = {
+  to: number;
+  suffix: string;
+  label: string;
+  sub: string;
+  icon: typeof Layers;
+  spark: string;
+  bg: string;
+  bgHover: string;
+  iconColor: string;
+};
+
+type JourneyItem = {
+  step: string;
+  title: string;
+  text: string;
+  icon: typeof GraduationCap;
+  bg: string;
+  bgHover: string;
+  accent: string;
+  soft: string;
+};
+
+function JourneyPreview({ title, accent, soft }: { title: string; accent: string; soft: string }) {
+  if (title === "Enrol") {
+    return (
+      <div className="mt-4 rounded-2xl border border-white/80 bg-white/85 p-3 shadow-sm">
+        <p className="text-[10px] font-semibold uppercase tracking-[0.14em]" style={{ color: accent }}>
+          Admission form
+        </p>
+        <div className="mt-3 space-y-2">
+          {[
+            ["Student name", "Ayesha Khan"],
+            ["Class", "Grade 6 - B"],
+            ["Guardian", "Muhammad Khan"],
+          ].map(([k, v]) => (
+            <div key={k} className="flex items-center justify-between gap-3 rounded-xl px-3 py-2" style={{ backgroundColor: soft }}>
+              <span className="text-[10px] text-[#5A6B7C]">{k}</span>
+              <span className="text-[10px] font-semibold text-[#0A2A4A]">{v}</span>
+            </div>
+          ))}
+          <div className="mt-2 inline-flex rounded-full px-3 py-1.5 text-[10px] font-semibold text-white" style={{ backgroundColor: accent }}>
+            Student ID issued
+          </div>
+        </div>
+      </div>
+    );
+  }
+  if (title === "Operate") {
+    return (
+      <div className="mt-4 rounded-2xl border border-white/80 bg-white/85 p-3 shadow-sm">
+        <p className="text-[10px] font-semibold uppercase tracking-[0.14em]" style={{ color: accent }}>
+          Today&apos;s attendance
+        </p>
+        <div className="mt-3 space-y-2">
+          {[
+            ["Grade 6-B", "Present", true],
+            ["Grade 7-A", "Present", true],
+            ["Grade 8-C", "Late", false],
+          ].map(([cls, status, ok]) => (
+            <div key={String(cls)} className="flex items-center justify-between rounded-xl px-3 py-2" style={{ backgroundColor: soft }}>
+              <span className="text-[10px] font-medium text-[#0A2A4A]">{cls}</span>
+              <span className="inline-flex items-center gap-1.5 text-[10px] font-semibold" style={{ color: ok ? accent : "#0A2A4A" }}>
+                <span className="grid h-4 w-4 place-items-center rounded-full text-white" style={{ backgroundColor: ok ? accent : "#8A9BA8", fontSize: 9 }}>
+                  {ok ? "✓" : "•"}
+                </span>
+                {status}
+              </span>
+            </div>
+          ))}
+        </div>
+      </div>
+    );
+  }
+  if (title === "Collect") {
+    return (
+      <div className="mt-4 rounded-2xl border border-white/80 bg-white/85 p-3 shadow-sm">
+        <div className="flex items-center justify-between">
+          <p className="text-[10px] font-semibold uppercase tracking-[0.14em]" style={{ color: accent }}>
+            Fee receipt
+          </p>
+          <span className="rounded-full border px-2 py-0.5 text-[9px] font-bold tracking-[0.14em]" style={{ color: accent, borderColor: accent }}>
+            PAID
+          </span>
+        </div>
+        <div className="mt-3 space-y-2">
+          <div className="flex items-center justify-between rounded-xl px-3 py-2" style={{ backgroundColor: soft }}>
+            <span className="text-[10px] text-[#5A6B7C]">Tuition (April)</span>
+            <span className="font-mono text-[10px] font-semibold text-[#0A2A4A]">PKR 18,500</span>
+          </div>
+          <div className="flex items-center justify-between rounded-xl px-3 py-2" style={{ backgroundColor: soft }}>
+            <span className="text-[10px] text-[#5A6B7C]">Concession</span>
+            <span className="font-mono text-[10px] font-semibold text-[#0A2A4A]">- PKR 1,000</span>
+          </div>
+          <div className="flex items-center justify-between rounded-xl px-3 py-2 text-white" style={{ backgroundColor: accent }}>
+            <span className="text-[10px] font-semibold">Received</span>
+            <span className="font-mono text-[10px] font-bold">PKR 17,500</span>
+          </div>
+        </div>
+      </div>
+    );
+  }
+  return (
+    <div className="mt-4 rounded-2xl border border-white/80 bg-white/85 p-3 shadow-sm">
+      <p className="text-[10px] font-semibold uppercase tracking-[0.14em]" style={{ color: accent }}>
+        Ledger snapshot
+      </p>
+      <div className="mt-3 flex items-end gap-2 rounded-xl px-3 py-3" style={{ backgroundColor: soft }}>
+        {[28, 46, 38, 62, 54, 78, 70].map((h, i) => (
+          <div key={i} className="flex-1 rounded-t-md" style={{ height: h * 0.55, backgroundColor: i === 6 ? accent : "rgba(10,42,74,0.16)" }} />
+        ))}
+      </div>
+      <div className="mt-2 flex items-center justify-between text-[10px]">
+        <span className="text-[#5A6B7C]">Entries balanced</span>
+        <span className="font-semibold" style={{ color: accent }}>100%</span>
+      </div>
+    </div>
+  );
+}
+
+function SchoolJourney() {
+  const items: JourneyItem[] = [
+    {
+      step: "01",
+      title: "Enrol",
+      text: "Admissions, class placement, guardian details and a student ID card, all from one record.",
+      icon: GraduationCap,
+      bg: "#EAF2FF",
+      bgHover: "#DCE9FF",
+      accent: "#4A7DFF",
+      soft: "#F3F7FF",
+    },
+    {
+      step: "02",
+      title: "Operate",
+      text: "Attendance, timetable, diary, lesson plans, assignments and announcements for the school day.",
+      icon: CalendarCheck,
+      bg: "#E6F7F9",
+      bgHover: "#D8F0F3",
+      accent: "#1BA0B0",
+      soft: "#F1FBFC",
+    },
+    {
+      step: "03",
+      title: "Collect",
+      text: "Invoices, fee desk receipts, concessions, refunds, reminders and collection reports.",
+      icon: Wallet,
+      bg: "#FFF3E0",
+      bgHover: "#FFE9C8",
+      accent: "#E38A1F",
+      soft: "#FFF9F0",
+    },
+    {
+      step: "04",
+      title: "Account",
+      text: "Balanced ledger entries, payroll, purchasing, bank reconciliation and the reports behind them.",
+      icon: FileCheck2,
+      bg: "#F1EFFA",
+      bgHover: "#E7E3F4",
+      accent: "#7A6AC8",
+      soft: "#F7F6FC",
+    },
+  ];
+
+  const [active, setActive] = useState<number | null>(null);
+  const [hovered, setHovered] = useState<number | null>(null);
+  const paused = hovered !== null;
+
+  return (
+    <div className="relative">
+      <div className="pointer-events-none absolute left-[10%] right-[10%] top-[74px] z-10 hidden h-6 lg:block">
+        <div className="absolute left-0 right-0 top-1/2 h-px -translate-y-1/2 border-t-2 border-dashed" style={{ borderColor: "rgba(27,160,176,0.45)" }} />
+        <span
+          className="absolute top-1/2 h-3.5 w-3.5 -translate-y-1/2 rounded-full"
+          style={{
+            backgroundColor: "#1BA0B0",
+            boxShadow: "0 0 0 6px rgba(27,160,176,0.14), 0 0 18px rgba(27,160,176,0.65)",
+            animation: "journey-dot 5.5s linear infinite",
+            animationPlayState: paused ? "paused" : "running",
+          }}
+        />
+      </div>
+
+      <div className="pointer-events-none absolute bottom-6 left-3 top-6 z-10 w-6 lg:hidden">
+        <div className="absolute bottom-0 left-1/2 top-0 w-px -translate-x-1/2 border-l-2 border-dashed" style={{ borderColor: "rgba(27,160,176,0.45)" }} />
+        <span
+          className="absolute left-1/2 h-3.5 w-3.5 -translate-x-1/2 rounded-full"
+          style={{
+            backgroundColor: "#1BA0B0",
+            boxShadow: "0 0 0 6px rgba(27,160,176,0.14), 0 0 18px rgba(27,160,176,0.65)",
+            animation: "journey-dot-v 5.5s linear infinite",
+            animationPlayState: paused ? "paused" : "running",
+          }}
+        />
+      </div>
+
+      <div className="flex flex-col gap-4 pl-8 lg:flex-row lg:items-stretch lg:pl-0">
+        {items.map((item, i) => {
+          const Icon = item.icon;
+          const isActive = active === i;
+          const isHovered = hovered === i;
+          const dimmed = active !== null && !isActive;
+          return (
+            <motion.button
+              key={item.step}
+              type="button"
+              layout
+              onClick={() => setActive(isActive ? null : i)}
+              onMouseEnter={() => setHovered(i)}
+              onMouseLeave={() => setHovered(null)}
+              className="group relative min-w-0 overflow-hidden rounded-[24px] border p-6 text-left"
+              style={{
+                flex: isActive ? "2 1 0%" : "1 1 0%",
+                backgroundColor: isHovered || isActive ? item.bgHover : item.bg,
+                borderColor: isHovered || isActive ? item.accent : "rgba(10,42,74,0.08)",
+                boxShadow: isHovered || isActive
+                  ? `0 24px 50px -24px ${item.accent}66, 0 0 0 1px ${item.accent}30`
+                  : "0 1px 2px rgba(10,42,74,0.04), 0 14px 30px -20px rgba(10,42,74,0.16)",
+                transform: isHovered ? "translateY(-10px)" : "translateY(0px)",
+                opacity: dimmed ? 0.78 : 1,
+                transition: "flex 400ms cubic-bezier(0.22,1,0.36,1), transform 300ms ease, box-shadow 300ms ease, background-color 300ms ease, border-color 300ms ease, opacity 300ms ease",
+              }}
+              aria-expanded={isActive}
+            >
+              <div className="flex items-start justify-between gap-3">
+                <span
+                  className="grid h-12 w-12 place-items-center rounded-2xl transition-transform duration-300"
+                  style={{
+                    backgroundColor: "#FFFFFF",
+                    color: item.accent,
+                    boxShadow: "0 8px 18px -10px rgba(10,42,74,0.35)",
+                    transform: isHovered ? "rotate(-8deg) scale(1.04)" : "rotate(0deg) scale(1)",
+                  }}
+                >
+                  <Icon size={22} />
+                </span>
+                <span
+                  className="grid h-9 w-9 place-items-center rounded-full font-mono text-[12px] font-bold"
+                  style={{ backgroundColor: item.soft, color: item.accent, border: `1px solid ${item.accent}33` }}
+                >
+                  {item.step}
+                </span>
+              </div>
+
+              <h3 className="mt-6 text-xl font-bold tracking-tight" style={{ color: "#0A2A4A" }}>
+                {item.title}
+              </h3>
+              <p className="mt-2 text-[13px] leading-relaxed" style={{ color: "#5A6B7C" }}>
+                {item.text}
+              </p>
+
+              <div className="mt-5 inline-flex items-center gap-2 text-[12px] font-semibold" style={{ color: item.accent }}>
+                <span>{isActive ? "Click to close" : "Click to preview"}</span>
+                <ArrowRight
+                  size={14}
+                  className="transition-transform duration-300"
+                  style={{ transform: isActive ? "rotate(90deg)" : "translateX(0)" }}
+                />
+              </div>
+
+              <AnimatePresence initial={false}>
+                {isActive && (
+                  <motion.div
+                    key="preview"
+                    initial={{ opacity: 0, height: 0 }}
+                    animate={{ opacity: 1, height: "auto" }}
+                    exit={{ opacity: 0, height: 0 }}
+                    transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
+                    className="overflow-hidden"
+                  >
+                    <JourneyPreview title={item.title} accent={item.accent} soft={item.soft} />
+                  </motion.div>
+                )}
+              </AnimatePresence>
+            </motion.button>
+          );
+        })}
+      </div>
+    </div>
+  );
+}
+
+function StatCard({ item, delay }: { item: StatItem; delay: number }) {
+  const ref = useRef<HTMLDivElement>(null);
+  const [tilt, setTilt] = useState({ x: 0, y: 0 });
+  const [hovered, setHovered] = useState(false);
+
+  const onMove = (e: React.MouseEvent<HTMLDivElement>) => {
+    const el = ref.current;
+    if (!el) return;
+    const r = el.getBoundingClientRect();
+    const px = (e.clientX - r.left) / r.width;
+    const py = (e.clientY - r.top) / r.height;
+    setTilt({ x: (0.5 - py) * 14, y: (px - 0.5) * 14 });
+  };
+
+  const onLeave = () => {
+    setHovered(false);
+    setTilt({ x: 0, y: 0 });
+  };
+
+  const Icon = item.icon;
+
+  return (
+    <Reveal delay={delay} className="h-full">
+      <div
+        ref={ref}
+        onMouseEnter={() => setHovered(true)}
+        onMouseMove={onMove}
+        onMouseLeave={onLeave}
+        className="group relative h-full rounded-[24px] border p-6"
+        style={{
+          transform: `perspective(900px) rotateX(${tilt.x}deg) rotateY(${tilt.y}deg) translateY(${hovered ? -8 : 0}px)`,
+          transition:
+            "transform 300ms cubic-bezier(0.22,1,0.36,1), border-color 300ms, box-shadow 300ms, background-color 300ms",
+          backgroundColor: hovered ? item.bgHover : item.bg,
+          borderColor: hovered ? "#1BA0B0" : "#EEF2F6",
+          boxShadow: hovered
+            ? "0 20px 50px -20px rgba(27,160,176,0.35), 0 0 0 1px rgba(27,160,176,0.18)"
+            : "0 1px 2px rgba(10,42,74,0.04), 0 14px 34px -20px rgba(10,42,74,0.18)",
+        }}
+      >
+        <div className="flex items-start justify-between gap-3">
+          <span
+            className="grid h-11 w-11 place-items-center rounded-full"
+            style={{
+              backgroundColor: "#FFFFFF",
+              color: item.iconColor,
+              boxShadow: "0 6px 16px -8px rgba(10,42,74,0.28), 0 1px 2px rgba(10,42,74,0.06)",
+            }}
+          >
+            <Icon size={20} />
+          </span>
+          <span
+            className="inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 text-[10px] font-semibold tracking-[0.12em]"
+            style={{
+              borderColor: "rgba(27,160,176,0.28)",
+              color: "#1BA0B0",
+              backgroundColor: "#FFFFFF",
+            }}
+          >
+            <span className="relative flex h-1.5 w-1.5">
+              <span
+                className="absolute inline-flex h-full w-full rounded-full opacity-70"
+                style={{ backgroundColor: "#1BA0B0", animation: "pulse-ring 1.8s ease-out infinite" }}
+              />
+              <span className="relative inline-flex h-1.5 w-1.5 rounded-full" style={{ backgroundColor: "#1BA0B0" }} />
+            </span>
+            LIVE
+          </span>
+        </div>
+
+        <p
+          className="mt-6 font-mono text-[48px] font-bold leading-none tracking-tight"
+          style={{ color: "#0A2A4A" }}
+        >
+          <Counter to={item.to} suffix={item.suffix} />
+        </p>
+
+        <div className="mt-4 h-1.5 w-full overflow-hidden rounded-full" style={{ backgroundColor: "#FFFFFF" }}>
+          <motion.div
+            className="h-full rounded-full"
+            style={{ backgroundColor: "#1BA0B0" }}
+            initial={{ width: "0%" }}
+            whileInView={{ width: "100%" }}
+            viewport={{ once: true, amount: 0.5 }}
+            transition={{ duration: 1.8, ease: [0.22, 1, 0.36, 1], delay }}
+          />
+        </div>
+
+        <p className="mt-5 text-[15px] font-semibold" style={{ color: "#0A2A4A" }}>
+          {item.label}
+        </p>
+        <p className="mt-1.5 text-[12px] leading-relaxed" style={{ color: "#5A6B7C" }}>
+          {item.sub}
+        </p>
+
+        <div className="mt-5 h-10">
+          <svg viewBox="0 0 120 32" className="h-full w-full" fill="none" aria-hidden="true">
+            <path
+              d={item.spark}
+              stroke="#1BA0B0"
+              strokeWidth="2"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              style={{
+                strokeDasharray: 180,
+                strokeDashoffset: hovered ? 0 : 180,
+                transition: "stroke-dashoffset 650ms cubic-bezier(0.22,1,0.36,1)",
+                opacity: hovered ? 1 : 0.55,
+              }}
+            />
+            <path
+              d={item.spark}
+              stroke="#1BA0B0"
+              strokeWidth="2"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              style={{ opacity: 0.12 }}
+            />
+          </svg>
+        </div>
+      </div>
+    </Reveal>
+  );
+}
 
 export default function HomePage() {
   return (
@@ -358,21 +769,55 @@ export default function HomePage() {
       {/* STATS */}
       <section className="relative mx-auto max-w-7xl px-6 py-16">
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          {[
-            { to: 9, suffix: "", label: "Integrated modules", sub: "One shared ledger" },
-            { to: 5, suffix: "", label: "Role-based portals", sub: "Admin · Finance · Teacher · Student · Parent" },
-            { to: 100, suffix: "%", label: "Private databases", sub: "One Supabase project per school" },
-            { to: 0, suffix: "", label: "Setup fees", sub: "Onboarding included" },
-          ].map((s, i) => (
-            <Reveal key={s.label} delay={i * 0.08}>
-              <div className="glass rounded-2xl p-6">
-                <p className="font-mono text-3xl font-bold tracking-tight text-paper">
-                  <Counter to={s.to} suffix={s.suffix} />
-                </p>
-                <p className="mt-2 text-sm font-semibold text-cyan">{s.label}</p>
-                <p className="mt-1 text-xs text-mist">{s.sub}</p>
-              </div>
-            </Reveal>
+          {(
+            [
+              {
+                to: 9,
+                suffix: "",
+                label: "Integrated modules",
+                sub: "One shared ledger",
+                icon: Layers,
+                spark: "M2 26 L18 20 L34 23 L52 14 L70 17 L90 8 L118 12",
+                bg: "#E6F7F9",
+                bgHover: "#D8F0F3",
+                iconColor: "#1BA0B0",
+              },
+              {
+                to: 5,
+                suffix: "",
+                label: "Role-based portals",
+                sub: "Admin · Finance · Teacher · Student · Parent",
+                icon: Users,
+                spark: "M2 24 L20 24 L20 14 L38 14 L38 22 L58 22 L58 10 L78 10 L78 18 L98 18 L118 6",
+                bg: "#EBF0F7",
+                bgHover: "#DEE7F2",
+                iconColor: "#0A2A4A",
+              },
+              {
+                to: 100,
+                suffix: "%",
+                label: "Private databases",
+                sub: "One Supabase project per school",
+                icon: Database,
+                spark: "M2 28 L22 24 L42 26 L58 18 L74 14 L92 10 L118 4",
+                bg: "#EAF6F3",
+                bgHover: "#DCEFEA",
+                iconColor: "#1BA0B0",
+              },
+              {
+                to: 0,
+                suffix: "",
+                label: "Setup fees",
+                sub: "Onboarding included",
+                icon: Rocket,
+                spark: "M2 26 L24 20 L42 22 L60 12 L78 14 L96 6 L118 2",
+                bg: "#F1EFFA",
+                bgHover: "#E7E3F4",
+                iconColor: "#0A2A4A",
+              },
+            ] satisfies StatItem[]
+          ).map((item, i) => (
+            <StatCard key={item.label} item={item} delay={i * 0.1} />
           ))}
         </div>
       </section>
@@ -472,34 +917,8 @@ export default function HomePage() {
             />
           </Reveal>
 
-          <div className="mt-12 grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-4">
-            {lifecycle.map((item, i) => {
-              const Icon = item.icon;
-              return (
-                <Reveal key={item.step} delay={i * 0.1}>
-                  <div className="glass relative h-full rounded-3xl p-6">
-                    {i < lifecycle.length - 1 && (
-                      <span
-                        aria-hidden
-                        className="absolute -right-2 top-10 hidden h-px w-4 bg-gradient-to-r from-cyan/60 to-transparent lg:block"
-                      />
-                    )}
-                    <div className="flex items-center justify-between">
-                      <span className="grid h-11 w-11 place-items-center rounded-2xl bg-cyan/10 text-cyan">
-                        <Icon size={20} />
-                      </span>
-                      <span className="font-mono text-2xl font-bold text-cyan/25">
-                        {item.step}
-                      </span>
-                    </div>
-                    <h3 className="mt-5 text-lg font-bold text-paper">{item.title}</h3>
-                    <p className="mt-2 text-[13px] leading-relaxed text-mist">
-                      {item.text}
-                    </p>
-                  </div>
-                </Reveal>
-              );
-            })}
+          <div className="mt-12">
+            <SchoolJourney />
           </div>
         </div>
       </section>

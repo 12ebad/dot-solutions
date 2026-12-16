@@ -142,6 +142,18 @@ html.low-tier [class*="backdrop-blur"] {
 @keyframes spin-slow {
   to { transform: rotate(360deg); }
 }
+@keyframes journey-dot {
+  0% { left: 0%; opacity: 0; }
+  6% { opacity: 1; }
+  94% { opacity: 1; }
+  100% { left: calc(100% - 14px); opacity: 0; }
+}
+@keyframes journey-dot-v {
+  0% { top: 0%; opacity: 0; }
+  6% { opacity: 1; }
+  94% { opacity: 1; }
+  100% { top: calc(100% - 14px); opacity: 0; }
+}
 
 @property --nav-angle {
   syntax: "<angle>";
