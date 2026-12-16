@@ -66,7 +66,7 @@ export default function LoginPage() {
         <ParticleField className="opacity-60" />
       </div>
 
-      <section className="mx-auto grid max-w-6xl items-center gap-10 px-6 py-10 lg:grid-cols-2 lg:py-16">
+      <section className="mx-auto grid grid-cols-1 max-w-6xl items-center gap-10 px-6 py-10 lg:grid-cols-2 lg:py-16">
         <motion.div
           initial={{ opacity: 0, x: -24 }}
           animate={{ opacity: 1, x: 0 }}
@@ -118,7 +118,7 @@ export default function LoginPage() {
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.7, delay: 0.1, ease: [0.22, 1, 0.36, 1] }}
         >
-          <div className="glass relative overflow-hidden rounded-[32px] p-7 shadow-[0_28px_100px_rgba(2,6,23,0.65)] sm:p-9">
+          <div className="glass relative overflow-hidden rounded-[32px] p-7 shadow-[0_28px_100px_rgba(10,42,74,0.65)] sm:p-9">
             <div
               aria-hidden
               className="pointer-events-none absolute -right-16 -top-16 h-48 w-48 rounded-full bg-cyan/15 blur-3xl"
@@ -126,7 +126,7 @@ export default function LoginPage() {
 
             {done ? (
               <div className="relative text-center">
-                <div className="mx-auto grid h-16 w-16 place-items-center rounded-2xl bg-emerald-400/15 text-emerald-400">
+                <div className="mx-auto grid h-16 w-16 place-items-center rounded-2xl bg-cyan/15 text-cyan">
                   <ShieldCheck size={32} />
                 </div>
                 <h2 className="mt-5 text-2xl font-extrabold text-paper">
@@ -141,7 +141,7 @@ export default function LoginPage() {
                 <div className="mt-7 flex flex-wrap justify-center gap-3">
                   <Link
                     href="/demo"
-                    className="inline-flex items-center gap-2 rounded-full bg-cyan px-6 py-3 text-sm font-semibold text-ink shadow-glow transition-colors hover:bg-cyan-soft"
+                    className="inline-flex items-center gap-2 rounded-full bg-cyan px-6 py-3 text-sm font-semibold text-navy shadow-glow transition-colors hover:bg-cyan-soft"
                   >
                     Open the demo console <ArrowRight size={15} />
                   </Link>
@@ -176,7 +176,7 @@ export default function LoginPage() {
                         data-cursor="hover"
                         className={`inline-flex items-center justify-center gap-1.5 rounded-xl px-3 py-2.5 text-[13px] font-medium transition-colors ${
                           active
-                            ? "bg-cyan text-ink"
+                            ? "bg-cyan text-navy"
                             : "text-mist hover:text-paper"
                         }`}
                       >
@@ -238,7 +238,7 @@ export default function LoginPage() {
                 </div>
 
                 {error && (
-                  <p className="mt-4 rounded-xl border border-rose-400/30 bg-rose-400/10 px-3.5 py-2.5 text-[12px] text-rose-300">
+                  <p className="mt-4 rounded-xl border border-cyan/30 bg-cyan/10 px-3.5 py-2.5 text-[12px] text-cyan">
                     {error}
                   </p>
                 )}
@@ -247,7 +247,7 @@ export default function LoginPage() {
                   type="submit"
                   disabled={loading}
                   data-cursor="hover"
-                  className="mt-6 inline-flex w-full items-center justify-center gap-2 rounded-full bg-cyan px-6 py-3.5 text-sm font-semibold text-ink shadow-glow transition-all hover:bg-cyan-soft disabled:opacity-60"
+                  className="mt-6 inline-flex w-full items-center justify-center gap-2 rounded-full bg-cyan px-6 py-3.5 text-sm font-semibold text-navy shadow-glow transition-all hover:bg-cyan-soft disabled:opacity-60"
                 >
                   {loading ? (
                     "Signing in..."

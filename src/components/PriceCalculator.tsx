@@ -26,12 +26,12 @@ export default function PriceCalculator() {
   const oneTime = device ? 8999 : 0;
 
   return (
-    <div className="glass relative overflow-hidden rounded-[32px] p-7 sm:p-10">
+    <div className="glass relative overflow-hidden rounded-[32px] p-5 sm:p-10">
       <div
         aria-hidden
         className="pointer-events-none absolute -right-20 -top-20 h-64 w-64 rounded-full bg-cyan/10 blur-3xl"
       />
-      <div className="relative grid gap-10 lg:grid-cols-2">
+      <div className="relative grid grid-cols-1 gap-8 lg:grid-cols-2 lg:gap-10">
         <div>
           <span className="inline-flex items-center gap-2 rounded-full border border-cyan/25 bg-cyan/5 px-3.5 py-1.5 text-[11px] font-semibold uppercase tracking-[0.16em] text-cyan">
             <Calculator size={13} /> Price calculator
@@ -96,11 +96,11 @@ export default function PriceCalculator() {
           </p>
         </div>
 
-        <div className="flex flex-col justify-center rounded-3xl border border-cyan/25 bg-gradient-to-b from-cyan/[0.08] to-transparent p-7">
+        <div className="flex flex-col justify-center rounded-3xl border border-cyan/25 bg-gradient-to-b from-cyan/[0.08] to-transparent p-5 sm:p-7">
           <p className="text-[11px] font-semibold uppercase tracking-wider text-mist">
             Recommended plan
           </p>
-          <div className="mt-2 flex items-center gap-3">
+          <div className="mt-2 flex flex-wrap items-center gap-2 sm:gap-3">
             <motion.h3
               key={result.plan}
               initial={{ opacity: 0, y: 8 }}
@@ -127,12 +127,12 @@ export default function PriceCalculator() {
                 </span>
               </p>
             ) : (
-              <div className="flex items-end gap-2">
+              <div className="flex flex-wrap items-end gap-x-2 gap-y-1">
                 <motion.span
                   key={result.price}
                   initial={{ opacity: 0, y: 10 }}
                   animate={{ opacity: 1, y: 0 }}
-                  className="font-mono text-4xl font-bold tracking-tight text-cyan"
+                  className="font-mono text-3xl font-bold tracking-tight text-cyan sm:text-4xl"
                 >
                   {formatPKR(result.price)}
                 </motion.span>
@@ -155,7 +155,7 @@ export default function PriceCalculator() {
           <Link
             href="/contact"
             data-cursor="hover"
-            className="group mt-7 inline-flex items-center justify-center gap-2 rounded-full bg-cyan px-6 py-3 text-sm font-semibold text-ink shadow-glow transition-colors hover:bg-cyan-soft"
+            className="group mt-7 inline-flex items-center justify-center gap-2 rounded-full bg-cyan px-6 py-3 text-sm font-semibold text-navy shadow-glow transition-colors hover:bg-cyan-soft"
           >
             {result.custom ? "Talk to us" : "Book a demo"}
             <ArrowRight

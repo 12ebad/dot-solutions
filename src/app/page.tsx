@@ -178,22 +178,22 @@ export default function HomePage() {
   return (
     <>
       {/* HERO */}
-      <section className="relative overflow-hidden">
+      <section className="mesh-bg relative overflow-hidden">
         <div aria-hidden className="pointer-events-none absolute inset-0">
           <div className="grid-bg absolute inset-0 opacity-60 [mask-image:radial-gradient(ellipse_at_center,black_25%,transparent_75%)]" />
           <div className="absolute -top-40 left-1/2 h-[520px] w-[820px] -translate-x-1/2 rounded-full bg-cyan/10 blur-[120px]" />
-          <div className="absolute -left-32 top-1/3 h-72 w-72 rounded-full bg-navy/70 blur-[100px]" />
+          <div className="absolute -left-32 top-1/3 h-72 w-72 rounded-full bg-navy/10 blur-[100px]" />
           <ParticleField className="opacity-70" />
         </div>
 
-        <div className="relative mx-auto grid max-w-7xl items-center gap-12 px-6 pb-16 pt-10 lg:grid-cols-12 lg:pb-24 lg:pt-14">
+        <div className="relative mx-auto grid grid-cols-1 max-w-7xl items-center gap-12 px-6 pb-16 pt-10 lg:grid-cols-12 lg:pb-24 lg:pt-14">
           <div className="lg:col-span-7">
             <motion.div
               initial={{ opacity: 0, y: 18 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
             >
-              <span className="inline-flex items-center gap-2 rounded-full border border-cyan/25 bg-cyan/5 px-4 py-1.5 text-[11px] font-semibold uppercase tracking-[0.16em] text-cyan">
+              <span className="inline-flex items-center gap-2 rounded-full border border-cyan/30 bg-white/70 px-4 py-1.5 text-[11px] font-semibold uppercase tracking-[0.16em] text-cyan shadow-[0_10px_30px_-18px_rgba(27,160,176,0.7)] backdrop-blur">
                 <Sparkles size={13} />
                 School management, end to end
               </span>
@@ -203,7 +203,7 @@ export default function HomePage() {
               initial={{ opacity: 0, y: 26 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.8, delay: 0.08, ease: [0.22, 1, 0.36, 1] }}
-              className="mt-6 text-4xl font-extrabold leading-[1.06] tracking-tight text-paper sm:text-5xl md:text-6xl lg:text-[4.15rem]"
+              className="mt-6 text-balance text-4xl font-extrabold leading-[1.02] tracking-[-0.03em] text-paper sm:text-5xl md:text-6xl lg:text-[4.5rem]"
             >
               Every part of your school,{" "}
               <span className="text-gradient">in one place.</span>
@@ -257,11 +257,19 @@ export default function HomePage() {
               initial={{ opacity: 0, scale: 0.92 }}
               animate={{ opacity: 1, scale: 1 }}
               transition={{ duration: 1, delay: 0.15, ease: [0.22, 1, 0.36, 1] }}
-              className="relative mx-auto aspect-square w-full max-w-[520px]"
+              className="relative mx-auto aspect-square w-full max-w-[540px]"
             >
               <div
                 aria-hidden
                 className="absolute inset-8 rounded-full bg-cyan/15 blur-[70px]"
+              />
+              <div
+                aria-hidden
+                className="absolute inset-4 rounded-full border border-cyan/20"
+              />
+              <div
+                aria-hidden
+                className="absolute inset-10 rounded-full border border-dashed border-cyan/20 animate-spin-slow"
               />
               <Hero3D />
 
@@ -269,7 +277,7 @@ export default function HomePage() {
                 initial={{ opacity: 0, x: -20 }}
                 animate={{ opacity: 1, x: 0 }}
                 transition={{ delay: 0.6, duration: 0.7 }}
-                className="animate-float glass absolute -left-2 bottom-2 w-[220px] rounded-2xl p-3.5 shadow-[0_18px_50px_rgba(2,6,23,0.6)] sm:left-0"
+                className="animate-float glass absolute -left-2 bottom-2 w-[200px] rounded-2xl p-3.5 shadow-[0_18px_50px_rgba(10,42,74,0.6)] sm:left-0 sm:w-[220px]"
               >
                 <div className="flex items-center justify-between text-[10px] text-mist">
                   <span className="font-semibold uppercase tracking-wider text-cyan">
@@ -349,7 +357,7 @@ export default function HomePage() {
 
       {/* STATS */}
       <section className="relative mx-auto max-w-7xl px-6 py-16">
-        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {[
             { to: 9, suffix: "", label: "Integrated modules", sub: "One shared ledger" },
             { to: 5, suffix: "", label: "Role-based portals", sub: "Admin · Finance · Teacher · Student · Parent" },
@@ -393,7 +401,7 @@ export default function HomePage() {
           />
         </Reveal>
 
-        <div className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="mt-12 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {modules.slice(0, 6).map((m, i) => {
             const Icon = m.icon;
             return (
@@ -464,7 +472,7 @@ export default function HomePage() {
             />
           </Reveal>
 
-          <div className="mt-12 grid gap-4 md:grid-cols-2 lg:grid-cols-4">
+          <div className="mt-12 grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-4">
             {lifecycle.map((item, i) => {
               const Icon = item.icon;
               return (
@@ -506,7 +514,7 @@ export default function HomePage() {
           />
         </Reveal>
 
-        <div className="mt-12 grid gap-4 lg:grid-cols-3">
+        <div className="mt-12 grid grid-cols-1 gap-4 lg:grid-cols-3">
           {portals.map((p, i) => {
             const Icon = p.icon;
             return (
@@ -530,7 +538,7 @@ export default function HomePage() {
                       {p.chips.map((c) => (
                         <div
                           key={c.label}
-                          className="flex items-center justify-between rounded-lg bg-white/[0.03] px-3 py-2 text-[11px]"
+                          className="flex items-center justify-between rounded-lg bg-surface/70 px-3 py-2 text-[11px]"
                         >
                           <span className="text-mist">{c.label}</span>
                           <span className="font-medium text-cyan">{c.value}</span>
@@ -557,7 +565,7 @@ export default function HomePage() {
             />
           </Reveal>
 
-          <div className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="mt-12 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {security.map((s, i) => {
               const Icon = s.icon;
               return (
@@ -610,7 +618,7 @@ export default function HomePage() {
           />
         </Reveal>
 
-        <div className="mt-12 grid gap-4 lg:grid-cols-3">
+        <div className="mt-12 grid grid-cols-1 gap-4 lg:grid-cols-3">
           {testimonials.map((t, i) => (
             <Reveal key={t.name} delay={i * 0.1}>
               <figure className="glass flex h-full flex-col rounded-3xl p-6">
@@ -645,16 +653,16 @@ export default function HomePage() {
             <AuroraShader />
             <div aria-hidden className="pointer-events-none absolute inset-0">
               <div className="grid-bg absolute inset-0 opacity-25" />
-              <div className="absolute inset-0 bg-gradient-to-b from-ink/20 via-transparent to-ink/40" />
+              <div className="absolute inset-0 bg-gradient-to-b from-navy/30 via-transparent to-navy/60" />
             </div>
             <div className="relative">
               <span className="inline-flex items-center gap-2 rounded-full border border-cyan/25 bg-cyan/5 px-4 py-1.5 text-[11px] font-semibold uppercase tracking-[0.16em] text-cyan">
                 <Sparkles size={13} /> See it with your school
               </span>
-              <h2 className="mx-auto mt-6 max-w-2xl text-3xl font-extrabold leading-tight tracking-tight text-paper sm:text-4xl md:text-5xl">
-                Bring the whole school <span className="text-gradient">onto one page.</span>
+              <h2 className="mx-auto mt-6 max-w-2xl text-3xl font-extrabold leading-tight tracking-tight text-white sm:text-4xl md:text-5xl">
+                Bring the whole school <span className="text-cyan">onto one page.</span>
               </h2>
-              <p className="mx-auto mt-5 max-w-xl text-base leading-relaxed text-mist">
+              <p className="mx-auto mt-5 max-w-xl text-base leading-relaxed text-white/75">
                 A live walkthrough is the quickest way to see whether the system fits
                 the way your school already works. Bring a real fee structure,
                 timetable or report and we will follow it.

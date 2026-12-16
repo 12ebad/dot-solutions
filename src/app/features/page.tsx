@@ -57,7 +57,7 @@ export default function FeaturesPage() {
       </section>
 
       <section className="mx-auto max-w-7xl px-6 pb-16">
-        <div className="grid gap-4 lg:grid-cols-2">
+        <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
           {modules.map((m, i) => {
             const Icon = m.icon;
             return (
@@ -86,7 +86,7 @@ export default function FeaturesPage() {
                         {m.description}
                       </p>
 
-                      <ul className="relative mt-5 grid gap-2.5 sm:grid-cols-2">
+                      <ul className="relative mt-5 grid grid-cols-1 gap-2.5 sm:grid-cols-2">
                         {m.bullets.map((b) => (
                           <li
                             key={b}
@@ -108,7 +108,7 @@ export default function FeaturesPage() {
 
       {/* Customisation */}
       <section className="mx-auto max-w-7xl px-6 py-12">
-        <div className="glass grid gap-8 overflow-hidden rounded-[32px] p-8 lg:grid-cols-2 lg:p-12">
+        <div className="glass grid grid-cols-1 gap-8 overflow-hidden rounded-[32px] p-5 sm:p-8 lg:grid-cols-2 lg:p-12">
           <Reveal>
             <div>
               <span className="inline-flex items-center gap-2 rounded-full border border-cyan/25 bg-cyan/5 px-3.5 py-1.5 text-[11px] font-semibold uppercase tracking-[0.16em] text-cyan">
@@ -143,8 +143,8 @@ export default function FeaturesPage() {
               <p className="text-[11px] font-semibold uppercase tracking-wider text-mist">
                 School identity
               </p>
-              <div className="mt-4 flex items-center gap-3 rounded-2xl border border-line/60 bg-white/[0.02] p-3">
-                <div className="grid h-11 w-11 place-items-center rounded-xl bg-gradient-to-br from-navy to-cyan/70 text-sm font-extrabold text-ink">
+              <div className="mt-4 flex items-center gap-3 rounded-2xl border border-line/60 bg-surface/60 p-3">
+                <div className="grid h-11 w-11 place-items-center rounded-xl bg-gradient-to-br from-navy to-cyan/70 text-sm font-extrabold text-white">
                   YS
                 </div>
                 <div>
@@ -158,10 +158,10 @@ export default function FeaturesPage() {
 
               <div className="mt-4 grid grid-cols-4 gap-2">
                 {[
-                  { name: "Primary", color: "#0f2a4a" },
-                  { name: "Accent", color: "#22d3ee" },
-                  { name: "Highlight", color: "#67e8f9" },
-                  { name: "Surface", color: "#111c30" },
+                  { name: "Primary", color: "#0A2A4A" },
+                  { name: "Accent", color: "#1BA0B0" },
+                  { name: "Highlight", color: "#1BA0B0" },
+                  { name: "Surface", color: "#2C4A63" },
                 ].map((c) => (
                   <div key={c.name} className="rounded-xl border border-line/60 p-2">
                     <div
@@ -178,7 +178,7 @@ export default function FeaturesPage() {
                   (mod, i) => (
                     <div
                       key={mod}
-                      className="flex items-center justify-between rounded-xl border border-line/60 bg-white/[0.02] px-3.5 py-2.5 text-[12px]"
+                      className="flex items-center justify-between rounded-xl border border-line/60 bg-surface/60 px-3.5 py-2.5 text-[12px]"
                     >
                       <span className="text-paper">{mod}</span>
                       <span
@@ -202,7 +202,7 @@ export default function FeaturesPage() {
                   <p className="text-[11px] font-semibold uppercase tracking-wider text-cyan">
                     Fee receipt
                   </p>
-                  <span className="rounded-full bg-emerald-400/15 px-2.5 py-0.5 text-[10px] font-semibold text-emerald-400">
+                  <span className="rounded-full bg-cyan/15 px-2.5 py-0.5 text-[10px] font-semibold text-cyan">
                     PAID
                   </span>
                 </div>
@@ -235,7 +235,7 @@ export default function FeaturesPage() {
             description="We do not hand over a blank screen and a manual. The school's identity, classes, users and opening data are configured before the first real school day."
           />
         </Reveal>
-        <div className="mt-12 grid gap-4 md:grid-cols-3">
+        <div className="mt-12 grid grid-cols-1 gap-4 md:grid-cols-3">
           {onboarding.map((o, i) => {
             const Icon = o.icon;
             return (
@@ -261,7 +261,7 @@ export default function FeaturesPage() {
       {/* Hardware */}
       <section className="mx-auto max-w-7xl px-6 py-12">
         <Reveal>
-          <div className="glass grid items-center gap-8 overflow-hidden rounded-[32px] p-8 lg:grid-cols-2 lg:p-12">
+          <div className="glass grid grid-cols-1 items-center gap-8 overflow-hidden rounded-[32px] p-5 sm:p-8 lg:grid-cols-2 lg:p-12">
             <div>
               <span className="inline-flex items-center gap-2 rounded-full border border-cyan/25 bg-cyan/5 px-3.5 py-1.5 text-[11px] font-semibold uppercase tracking-[0.16em] text-cyan">
                 <Wifi size={13} /> Hardware add-on
@@ -274,7 +274,7 @@ export default function FeaturesPage() {
                 templates stay on the device; the system receives a hashed attendance
                 reference, never the fingerprint itself.
               </p>
-              <ul className="mt-6 grid gap-2.5 sm:grid-cols-2">
+              <ul className="mt-6 grid grid-cols-1 gap-2.5 sm:grid-cols-2">
                 {[
                   "Capacitive fingerprint sensor",
                   "1.44 inch status display",

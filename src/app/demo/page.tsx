@@ -122,7 +122,7 @@ function Kpi({
   tone?: "cyan" | "emerald" | "amber";
 }) {
   const color =
-    tone === "emerald" ? "text-emerald-400" : tone === "amber" ? "text-amber-400" : "text-cyan";
+    tone === "emerald" ? "text-cyan" : tone === "amber" ? "text-cyan" : "text-cyan";
   return (
     <div className="rounded-2xl border border-line/70 bg-ink/50 p-4">
       <p className="text-[11px] uppercase tracking-wider text-mist">{label}</p>
@@ -236,7 +236,7 @@ export default function DemoPage() {
 
       {/* Demo app */}
       <section className="mx-auto max-w-7xl px-4 pb-16 sm:px-6">
-        <div className="glass overflow-hidden rounded-[28px] shadow-[0_28px_100px_rgba(2,6,23,0.65)]">
+        <div className="glass overflow-hidden rounded-[28px] shadow-[0_28px_100px_rgba(10,42,74,0.65)]">
           {/* Top bar */}
           <div className="flex flex-wrap items-center justify-between gap-3 border-b border-line/70 px-5 py-4">
             <div className="flex items-center gap-3">
@@ -252,8 +252,8 @@ export default function DemoPage() {
               <span className="hidden rounded-full border border-line/70 bg-ink/60 px-3 py-1 font-mono text-[11px] text-mist sm:inline">
                 app.northfield.school
               </span>
-              <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-400/10 px-2.5 py-1 text-[11px] font-medium text-emerald-400">
-                <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" /> Demo mode
+              <span className="inline-flex items-center gap-1.5 rounded-full bg-cyan/10 px-2.5 py-1 text-[11px] font-medium text-cyan">
+                <span className="h-1.5 w-1.5 rounded-full bg-cyan" /> Demo mode
               </span>
             </div>
           </div>
@@ -274,7 +274,7 @@ export default function DemoPage() {
                       className={`flex shrink-0 items-center gap-2.5 rounded-xl px-3.5 py-2.5 text-[13px] font-medium transition-colors lg:w-full ${
                         active
                           ? "bg-cyan/15 text-cyan ring-1 ring-cyan/25"
-                          : "text-mist hover:bg-white/5 hover:text-paper"
+                          : "text-mist hover:bg-surface hover:text-paper"
                       }`}
                     >
                       <Icon size={16} />
@@ -303,13 +303,13 @@ export default function DemoPage() {
                         <Kpi label="Collected" value="PKR 4.82M" hint="82% of invoiced" tone="emerald" />
                         <Kpi label="Outstanding" value="PKR 1.15M" hint="142 invoices open" tone="amber" />
                       </div>
-                      <div className="grid gap-4 lg:grid-cols-5">
-                        <div className="rounded-2xl border border-line/70 bg-ink/50 p-5 lg:col-span-3">
-                          <div className="flex items-center justify-between">
+                      <div className="grid grid-cols-1 gap-4 lg:grid-cols-5">
+                        <div className="rounded-2xl border border-line/70 bg-ink/50 p-4 sm:p-5 lg:col-span-3">
+                          <div className="flex flex-wrap items-center justify-between gap-2">
                             <p className="text-sm font-semibold text-paper">
                               Fee collection (PKR millions)
                             </p>
-                            <span className="rounded-full bg-emerald-400/10 px-2.5 py-1 text-[11px] font-medium text-emerald-400">
+                            <span className="rounded-full bg-cyan/10 px-2.5 py-1 text-[11px] font-medium text-cyan">
                               +8.2% MoM
                             </span>
                           </div>
@@ -318,26 +318,26 @@ export default function DemoPage() {
                               <AreaChart data={collectionData} margin={{ top: 8, right: 8, left: -18, bottom: 0 }}>
                                 <defs>
                                   <linearGradient id="fillCyan" x1="0" y1="0" x2="0" y2="1">
-                                    <stop offset="0%" stopColor="#22d3ee" stopOpacity={0.45} />
-                                    <stop offset="100%" stopColor="#22d3ee" stopOpacity={0} />
+                                    <stop offset="0%" stopColor="#1BA0B0" stopOpacity={0.45} />
+                                    <stop offset="100%" stopColor="#1BA0B0" stopOpacity={0} />
                                   </linearGradient>
                                 </defs>
-                                <CartesianGrid strokeDasharray="3 3" stroke="#1e293b" vertical={false} />
-                                <XAxis dataKey="month" tick={{ fill: "#94a3b8", fontSize: 11 }} axisLine={false} tickLine={false} />
-                                <YAxis tick={{ fill: "#94a3b8", fontSize: 11 }} axisLine={false} tickLine={false} />
+                                <CartesianGrid strokeDasharray="3 3" stroke="#2C4A63" vertical={false} />
+                                <XAxis dataKey="month" tick={{ fill: "#2C4A63", fontSize: 11 }} axisLine={false} tickLine={false} />
+                                <YAxis tick={{ fill: "#2C4A63", fontSize: 11 }} axisLine={false} tickLine={false} />
                                 <Tooltip
                                   contentStyle={{
-                                    background: "#0b1220",
-                                    border: "1px solid #1e293b",
+                                    background: "#0A2A4A",
+                                    border: "1px solid #2C4A63",
                                     borderRadius: 12,
                                     fontSize: 12,
                                   }}
-                                  labelStyle={{ color: "#f8fafc" }}
+                                  labelStyle={{ color: "#FFFFFF" }}
                                 />
                                 <Area
                                   type="monotone"
                                   dataKey="collected"
-                                  stroke="#22d3ee"
+                                  stroke="#1BA0B0"
                                   strokeWidth={2.5}
                                   fill="url(#fillCyan)"
                                   isAnimationActive={false}
@@ -351,17 +351,17 @@ export default function DemoPage() {
                           <div className="mt-4 h-56">
                             <ResponsiveContainer width="100%" height="100%">
                               <BarChart data={attendanceData} margin={{ top: 8, right: 4, left: -24, bottom: 0 }}>
-                                <CartesianGrid strokeDasharray="3 3" stroke="#1e293b" vertical={false} />
-                                <XAxis dataKey="day" tick={{ fill: "#94a3b8", fontSize: 11 }} axisLine={false} tickLine={false} />
-                                <YAxis domain={[70, 100]} tick={{ fill: "#94a3b8", fontSize: 11 }} axisLine={false} tickLine={false} />
+                                <CartesianGrid strokeDasharray="3 3" stroke="#2C4A63" vertical={false} />
+                                <XAxis dataKey="day" tick={{ fill: "#2C4A63", fontSize: 11 }} axisLine={false} tickLine={false} />
+                                <YAxis domain={[70, 100]} tick={{ fill: "#2C4A63", fontSize: 11 }} axisLine={false} tickLine={false} />
                                 <Tooltip
                                   contentStyle={{
-                                    background: "#0b1220",
-                                    border: "1px solid #1e293b",
+                                    background: "#0A2A4A",
+                                    border: "1px solid #2C4A63",
                                     borderRadius: 12,
                                     fontSize: 12,
                                   }}
-                                  cursor={{ fill: "rgba(34,211,238,0.06)" }}
+                                  cursor={{ fill: "rgba(27,160,176,0.06)" }}
                                 />
                                 <Bar
                                   dataKey="pct"
@@ -369,7 +369,7 @@ export default function DemoPage() {
                                   isAnimationActive={false}
                                 >
                                   {attendanceData.map((_, i) => (
-                                    <Cell key={i} fill={i === 3 ? "#38bdf8" : "#22d3ee"} />
+                                    <Cell key={i} fill={i === 3 ? "#1BA0B0" : "#1BA0B0"} />
                                   ))}
                                 </Bar>
                               </BarChart>
@@ -383,10 +383,10 @@ export default function DemoPage() {
                           {journal.slice(0, 3).map((j) => (
                             <li
                               key={j.id}
-                              className="flex items-center justify-between rounded-xl border border-line/60 bg-white/[0.02] px-3.5 py-2.5 text-[12px]"
+                              className="flex items-center justify-between rounded-xl border border-line/60 bg-surface/60 px-3.5 py-2.5 text-[12px]"
                             >
                               <span className="flex items-center gap-2.5 text-paper">
-                                <CheckCircle2 size={14} className="text-emerald-400" />
+                                <CheckCircle2 size={14} className="text-cyan" />
                                 {j.entry}
                               </span>
                               <span className="font-mono text-mist">
@@ -424,7 +424,7 @@ export default function DemoPage() {
                       </div>
                       <div className="overflow-x-auto rounded-2xl border border-line/70">
                         <table className="w-full min-w-[560px] text-left text-[12px]">
-                          <thead className="bg-white/[0.03] text-[10px] uppercase tracking-wider text-mist">
+                          <thead className="bg-surface/70 text-[10px] uppercase tracking-wider text-mist">
                             <tr>
                               <th className="px-4 py-3 font-medium">Student</th>
                               <th className="px-4 py-3 font-medium">Class</th>
@@ -448,7 +448,7 @@ export default function DemoPage() {
                                 <td className="px-4 py-3 font-mono text-mist">{s.roll}</td>
                                 <td className="px-4 py-3 text-mist">{s.guardian}</td>
                                 <td className="px-4 py-3 text-right">
-                                  <span className="rounded-full bg-emerald-400/10 px-2 py-0.5 text-[10px] font-medium text-emerald-400">
+                                  <span className="rounded-full bg-cyan/10 px-2 py-0.5 text-[10px] font-medium text-cyan">
                                     {s.status}
                                   </span>
                                 </td>
@@ -483,7 +483,7 @@ export default function DemoPage() {
                           </span>
                         </div>
                       </div>
-                      <div className="grid gap-2.5 sm:grid-cols-2">
+                      <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
                         {roster.map((r) => {
                           const isPresent = present[r.id];
                           return (
@@ -496,12 +496,12 @@ export default function DemoPage() {
                               data-cursor="hover"
                               className={`flex items-center justify-between rounded-2xl border px-4 py-3 text-left transition-colors ${
                                 isPresent
-                                  ? "border-emerald-400/30 bg-emerald-400/[0.06]"
-                                  : "border-rose-400/30 bg-rose-400/[0.05]"
+                                  ? "border-cyan/30 bg-cyan/[0.06]"
+                                  : "border-cyan/30 bg-cyan/[0.05]"
                               }`}
                             >
                               <span className="flex items-center gap-3">
-                                <span className="grid h-8 w-8 place-items-center rounded-full bg-white/5 text-[10px] font-bold text-paper">
+                                <span className="grid h-8 w-8 place-items-center rounded-full bg-surface text-[10px] font-bold text-paper">
                                   {r.name.split(" ").map((n) => n[0]).join("")}
                                 </span>
                                 <span>
@@ -516,8 +516,8 @@ export default function DemoPage() {
                               <span
                                 className={`rounded-full px-2.5 py-1 text-[10px] font-semibold ${
                                   isPresent
-                                    ? "bg-emerald-400/15 text-emerald-400"
-                                    : "bg-rose-400/15 text-rose-400"
+                                    ? "bg-cyan/15 text-cyan"
+                                    : "bg-cyan/15 text-cyan"
                                 }`}
                               >
                                 {isPresent ? "Present" : "Absent"}
@@ -551,7 +551,7 @@ export default function DemoPage() {
                       </div>
                       <div className="overflow-x-auto rounded-2xl border border-line/70">
                         <table className="w-full min-w-[640px] text-left text-[12px]">
-                          <thead className="bg-white/[0.03] text-[10px] uppercase tracking-wider text-mist">
+                          <thead className="bg-surface/70 text-[10px] uppercase tracking-wider text-mist">
                             <tr>
                               <th className="px-4 py-3 font-medium">Invoice</th>
                               <th className="px-4 py-3 font-medium">Student</th>
@@ -573,7 +573,7 @@ export default function DemoPage() {
                                 <td className="px-4 py-3 text-mist">{inv.due}</td>
                                 <td className="px-4 py-3 text-right">
                                   {inv.status === "Paid" ? (
-                                    <span className="rounded-full bg-emerald-400/10 px-2.5 py-1 text-[10px] font-semibold text-emerald-400">
+                                    <span className="rounded-full bg-cyan/10 px-2.5 py-1 text-[10px] font-semibold text-cyan">
                                       Paid
                                     </span>
                                   ) : (
@@ -581,7 +581,7 @@ export default function DemoPage() {
                                       type="button"
                                       onClick={() => collect(inv.id)}
                                       data-cursor="hover"
-                                      className="inline-flex items-center gap-1.5 rounded-full bg-cyan px-3 py-1.5 text-[11px] font-semibold text-ink transition-colors hover:bg-cyan-soft"
+                                      className="inline-flex items-center gap-1.5 rounded-full bg-cyan px-3 py-1.5 text-[11px] font-semibold text-navy transition-colors hover:bg-cyan-soft"
                                     >
                                       <Banknote size={12} /> Collect
                                     </button>
@@ -615,7 +615,7 @@ export default function DemoPage() {
                         {payroll.map((run) => (
                           <div
                             key={run.id}
-                            className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-line/60 bg-white/[0.02] px-4 py-3"
+                            className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-line/60 bg-surface/60 px-4 py-3"
                           >
                             <div>
                               <p className="text-[13px] font-medium text-paper">{run.month}</p>
@@ -632,12 +632,12 @@ export default function DemoPage() {
                                   type="button"
                                   onClick={() => approvePayroll(run.id)}
                                   data-cursor="hover"
-                                  className="rounded-full bg-cyan px-3.5 py-1.5 text-[11px] font-semibold text-ink transition-colors hover:bg-cyan-soft"
+                                  className="rounded-full bg-cyan px-3.5 py-1.5 text-[11px] font-semibold text-navy transition-colors hover:bg-cyan-soft"
                                 >
                                   Approve run
                                 </button>
                               ) : (
-                                <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-400/10 px-2.5 py-1 text-[10px] font-semibold text-emerald-400">
+                                <span className="inline-flex items-center gap-1.5 rounded-full bg-cyan/10 px-2.5 py-1 text-[10px] font-semibold text-cyan">
                                   <CheckCircle2 size={12} /> {run.status}
                                 </span>
                               )}
@@ -661,7 +661,7 @@ export default function DemoPage() {
                       </div>
                       <div className="overflow-x-auto rounded-2xl border border-line/70">
                         <table className="w-full min-w-[620px] text-left text-[12px]">
-                          <thead className="bg-white/[0.03] text-[10px] uppercase tracking-wider text-mist">
+                          <thead className="bg-surface/70 text-[10px] uppercase tracking-wider text-mist">
                             <tr>
                               <th className="px-4 py-3 font-medium">Entry</th>
                               <th className="px-4 py-3 font-medium">Type</th>
@@ -682,7 +682,7 @@ export default function DemoPage() {
                                   {j.amount.toLocaleString("en-US")}
                                 </td>
                                 <td className="px-4 py-3 text-right">
-                                  <span className="rounded-full bg-emerald-400/10 px-2.5 py-1 text-[10px] font-semibold text-emerald-400">
+                                  <span className="rounded-full bg-cyan/10 px-2.5 py-1 text-[10px] font-semibold text-cyan">
                                     {j.status}
                                   </span>
                                 </td>
@@ -696,7 +696,7 @@ export default function DemoPage() {
                           <Clock size={14} className="text-cyan" /> Audit trail on
                         </span>
                         <span>Debits equal credits, enforced in the database</span>
-                        <span className="ml-auto inline-flex items-center gap-1.5 font-semibold text-emerald-400">
+                        <span className="ml-auto inline-flex items-center gap-1.5 font-semibold text-cyan">
                           <CheckCircle2 size={14} /> Trial balance balanced
                         </span>
                       </div>

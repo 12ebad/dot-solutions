@@ -37,13 +37,13 @@ export default function TiltCard({
       onMouseMove={onMove}
       onMouseLeave={onLeave}
       data-cursor="hover"
-      className={`relative transition-transform duration-200 ease-out will-change-transform ${className}`}
+      className={`group relative transition-transform duration-200 ease-out will-change-transform ${className}`}
     >
       <div
-        className="pointer-events-none absolute inset-0 rounded-[inherit] opacity-0 transition-opacity duration-300 hover:opacity-100"
+        className="pointer-events-none absolute inset-0 rounded-[inherit] opacity-0 transition-opacity duration-300 group-hover:opacity-100"
         style={{
           background:
-            "radial-gradient(420px circle at var(--mx,50%) var(--my,50%), rgba(34,211,238,0.14), transparent 60%)",
+            "radial-gradient(420px circle at var(--mx,50%) var(--my,50%), rgba(27,160,176,0.14), transparent 60%)",
         }}
       />
       {children}

@@ -128,12 +128,12 @@ export default function AIChatbot() {
         onClick={() => setOpen((v) => !v)}
         aria-label={open ? "Close assistant" : "Open DOT Assistant"}
         data-cursor="hover"
-        className="fixed bottom-5 right-5 z-[70] grid h-14 w-14 place-items-center rounded-2xl bg-cyan text-ink shadow-glow transition-transform hover:scale-105 active:scale-95"
+        className="fixed bottom-5 right-5 z-[70] grid h-14 w-14 place-items-center rounded-2xl bg-cyan text-navy shadow-glow transition-transform hover:scale-105 active:scale-95"
       >
         <span className="absolute inset-0 -z-10 rounded-2xl bg-cyan/40 blur-xl" />
         {open ? <X size={22} /> : <Bot size={24} />}
         {!open && (
-          <span className="absolute -right-0.5 -top-0.5 h-3 w-3 rounded-full border-2 border-ink bg-emerald-400" />
+          <span className="absolute -right-0.5 -top-0.5 h-3 w-3 rounded-full border-2 border-ink bg-cyan" />
         )}
       </motion.button>
 
@@ -144,7 +144,7 @@ export default function AIChatbot() {
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 24, scale: 0.96 }}
             transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
-            className="glass fixed bottom-24 right-4 z-[70] flex h-[min(560px,calc(100vh-130px))] w-[min(380px,calc(100vw-2rem))] flex-col overflow-hidden rounded-3xl shadow-[0_24px_80px_rgba(2,6,23,0.7)]"
+            className="glass fixed bottom-24 right-4 z-[70] flex h-[min(560px,calc(100vh-130px))] w-[min(380px,calc(100vw-2rem))] flex-col overflow-hidden rounded-3xl shadow-[0_24px_80px_rgba(10,42,74,0.7)]"
           >
             <div className="flex items-center justify-between border-b border-line/70 px-4 py-3.5">
               <div className="flex items-center gap-3">
@@ -154,7 +154,7 @@ export default function AIChatbot() {
                 <div>
                   <p className="text-sm font-semibold text-paper">DOT Assistant</p>
                   <p className="flex items-center gap-1.5 text-[11px] text-mist">
-                    <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" />
+                    <span className="h-1.5 w-1.5 rounded-full bg-cyan" />
                     Online · answers instantly
                   </p>
                 </div>
@@ -163,7 +163,7 @@ export default function AIChatbot() {
                 type="button"
                 onClick={() => setOpen(false)}
                 aria-label="Close assistant"
-                className="grid h-8 w-8 place-items-center rounded-lg text-mist hover:bg-white/5 hover:text-paper"
+                className="grid h-8 w-8 place-items-center rounded-lg text-mist hover:bg-surface hover:text-paper"
               >
                 <X size={16} />
               </button>
@@ -178,7 +178,7 @@ export default function AIChatbot() {
                   <p
                     className={`max-w-[85%] rounded-2xl px-3.5 py-2.5 text-[13px] leading-relaxed ${
                       m.role === "user"
-                        ? "rounded-br-md bg-cyan text-ink"
+                        ? "rounded-br-md bg-cyan text-navy"
                         : "rounded-bl-md border border-line/70 bg-surface-2/80 text-paper"
                     }`}
                   >
@@ -235,7 +235,7 @@ export default function AIChatbot() {
                 type="submit"
                 aria-label="Send message"
                 disabled={!input.trim() || typing}
-                className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-cyan text-ink transition-opacity disabled:opacity-40"
+                className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-cyan text-navy transition-opacity disabled:opacity-40"
               >
                 <Send size={16} />
               </button>

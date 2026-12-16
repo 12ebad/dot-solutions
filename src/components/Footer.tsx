@@ -22,27 +22,31 @@ const modules = [
 
 export default function Footer() {
   return (
-    <footer className="relative z-10 mt-24 border-t border-line/60 bg-navy-deep/40">
-      <div className="mx-auto max-w-7xl px-6 py-16">
-        <div className="grid gap-12 md:grid-cols-2 lg:grid-cols-4">
+    <footer className="relative z-10 mt-24 overflow-hidden rounded-t-[36px] border-t border-white/10 bg-navy">
+      <div
+        aria-hidden
+        className="pointer-events-none absolute -top-40 left-1/2 h-80 w-[720px] -translate-x-1/2 rounded-full bg-cyan/15 blur-[100px]"
+      />
+      <div className="relative mx-auto max-w-7xl px-6 py-16">
+        <div className="grid grid-cols-1 gap-12 md:grid-cols-2 lg:grid-cols-4">
           <div className="lg:col-span-1">
             <Logo />
-            <p className="mt-5 max-w-xs text-sm leading-relaxed text-mist">
+            <p className="mt-5 max-w-xs text-sm leading-relaxed text-white/70">
               A private school management system for admissions, attendance, fees,
               exams, payroll and accounting. Built and hosted by DOT Solutions in
               Pakistan.
             </p>
-            <div className="mt-6 flex items-center gap-2 text-xs text-mist">
+            <div className="mt-6 flex items-center gap-2 text-xs text-white/70">
               <span className="relative flex h-2 w-2">
-                <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-70" />
-                <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-400" />
+                <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-cyan opacity-70" />
+                <span className="relative inline-flex h-2 w-2 rounded-full bg-cyan" />
               </span>
               All systems operational
             </div>
           </div>
 
           <div>
-            <h4 className="text-sm font-semibold uppercase tracking-wider text-paper">
+            <h4 className="text-sm font-semibold uppercase tracking-wider text-white">
               Explore
             </h4>
             <ul className="mt-5 space-y-3">
@@ -50,7 +54,7 @@ export default function Footer() {
                 <li key={l.href}>
                   <Link
                     href={l.href}
-                    className="text-sm text-mist transition-colors hover:text-cyan"
+                    className="text-sm text-white/70 transition-colors hover:text-cyan"
                   >
                     {l.label}
                   </Link>
@@ -60,7 +64,7 @@ export default function Footer() {
           </div>
 
           <div>
-            <h4 className="text-sm font-semibold uppercase tracking-wider text-paper">
+            <h4 className="text-sm font-semibold uppercase tracking-wider text-white">
               Modules
             </h4>
             <ul className="mt-5 space-y-3">
@@ -68,7 +72,7 @@ export default function Footer() {
                 <li key={l.href}>
                   <Link
                     href={l.href}
-                    className="text-sm text-mist transition-colors hover:text-cyan"
+                    className="text-sm text-white/70 transition-colors hover:text-cyan"
                   >
                     {l.label}
                   </Link>
@@ -78,10 +82,10 @@ export default function Footer() {
           </div>
 
           <div>
-            <h4 className="text-sm font-semibold uppercase tracking-wider text-paper">
+            <h4 className="text-sm font-semibold uppercase tracking-wider text-white">
               Contact
             </h4>
-            <ul className="mt-5 space-y-4 text-sm text-mist">
+            <ul className="mt-5 space-y-4 text-sm text-white/70">
               <li>
                 <a
                   href="mailto:ebad@talenteddevs.com"
@@ -112,7 +116,7 @@ export default function Footer() {
           </div>
         </div>
 
-        <div className="mt-14 flex flex-col items-center justify-between gap-4 border-t border-line/60 pt-8 text-xs text-mist sm:flex-row">
+        <div className="mt-14 flex flex-col items-center justify-between gap-4 border-t border-white/10 pt-8 text-xs text-white/70 sm:flex-row">
           <p>© 2026 DOT Solutions. All rights reserved.</p>
           <p>School Management System · Built in Pakistan</p>
         </div>

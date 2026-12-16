@@ -36,7 +36,7 @@ export default function MagneticButton({
     "group inline-flex items-center justify-center gap-2 rounded-full px-6 py-3 text-sm font-semibold transition-[transform,background-color,box-shadow,border-color] duration-300 will-change-transform";
   const styles =
     variant === "primary"
-      ? "bg-cyan text-ink shadow-glow hover:bg-cyan-soft hover:shadow-[0_0_55px_rgba(34,211,238,0.45)]"
+      ? "bg-cyan text-navy shadow-glow hover:bg-cyan-soft hover:shadow-[0_0_55px_rgba(27,160,176,0.45)]"
       : "glass text-paper hover:border-cyan/50 hover:text-cyan";
 
   const inner = href.startsWith("/") ? (

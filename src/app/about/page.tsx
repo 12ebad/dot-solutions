@@ -101,7 +101,7 @@ export default function AboutPage() {
 
       {/* Story */}
       <section className="mx-auto max-w-7xl px-6 pb-16">
-        <div className="grid gap-6 lg:grid-cols-5">
+        <div className="grid grid-cols-1 gap-6 lg:grid-cols-5">
           <Reveal className="lg:col-span-3">
             <div className="glass h-full rounded-[32px] p-8 sm:p-10">
               <span className="inline-flex items-center gap-2 rounded-full border border-cyan/25 bg-cyan/5 px-3.5 py-1.5 text-[11px] font-semibold uppercase tracking-[0.16em] text-cyan">
@@ -184,7 +184,7 @@ export default function AboutPage() {
             title="Principles we build around."
           />
         </Reveal>
-        <div className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="mt-12 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {values.map((v, i) => {
             const Icon = v.icon;
             return (
@@ -212,7 +212,7 @@ export default function AboutPage() {
             title="One thread through the whole school."
           />
         </Reveal>
-        <div className="mt-12 grid gap-4 md:grid-cols-3">
+        <div className="mt-12 grid grid-cols-1 gap-4 md:grid-cols-3">
           {whys.map((w, i) => (
             <Reveal key={w.n} delay={i * 0.1}>
               <div className="glass relative h-full overflow-hidden rounded-3xl p-7">
@@ -238,7 +238,7 @@ export default function AboutPage() {
             aria-hidden
             className="absolute left-0 right-0 top-6 hidden h-px bg-gradient-to-r from-transparent via-cyan/40 to-transparent lg:block"
           />
-          <div className="grid gap-6 lg:grid-cols-4">
+          <div className="grid grid-cols-1 gap-6 lg:grid-cols-4">
             {timeline.map((t, i) => (
               <Reveal key={t.year} delay={i * 0.1}>
                 <div className="relative">
@@ -265,7 +265,7 @@ export default function AboutPage() {
       {/* Stats */}
       <section className="mx-auto max-w-7xl px-6 pb-16">
         <Reveal>
-          <div className="glass grid gap-6 rounded-[32px] p-8 text-center sm:grid-cols-3 sm:p-10">
+          <div className="glass grid grid-cols-1 gap-6 rounded-[32px] p-8 text-center sm:grid-cols-3 sm:p-10">
             {[
               { icon: Users, label: "Role-based portals", value: "5" },
               { icon: Sparkles, label: "Integrated modules", value: "9" },

@@ -51,20 +51,19 @@ void main() {
   float n = fbm(q + fbm(q * 1.3 + t) * 0.8);
   float n2 = fbm(q * 1.8 - t * 0.5 + vec2(3.1, 1.7));
 
-  vec3 base = vec3(0.008, 0.024, 0.059);
-  vec3 cyan = vec3(0.133, 0.827, 0.933);
-  vec3 blue = vec3(0.145, 0.388, 0.922);
-  vec3 teal = vec3(0.055, 0.475, 0.557);
+  vec3 base = vec3(0.039, 0.165, 0.290);
+  vec3 accent = vec3(0.106, 0.627, 0.690);
+  vec3 light = vec3(1.0);
 
   vec3 col = base;
-  col += cyan * pow(smoothstep(0.42, 0.85, n), 2.0) * 0.40;
-  col += blue * pow(smoothstep(0.50, 0.92, n2), 2.0) * 0.34;
-  col += teal * smoothstep(0.30, 0.80, n * n2) * 0.22;
+  col += accent * pow(smoothstep(0.42, 0.85, n), 2.0) * 0.40;
+  col += accent * pow(smoothstep(0.50, 0.92, n2), 2.0) * 0.30;
+  col += accent * smoothstep(0.30, 0.80, n * n2) * 0.20;
 
   vec2 m = uMouse / uRes;
   m.x *= uRes.x / uRes.y;
   float md = distance(p, m);
-  col += cyan * smoothstep(0.45, 0.0, md) * 0.16;
+  col += light * smoothstep(0.45, 0.0, md) * 0.06;
 
   float vig = distance(uv, vec2(0.5));
   col *= 1.0 - smoothstep(0.35, 0.95, vig) * 0.6;

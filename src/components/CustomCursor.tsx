@@ -59,8 +59,8 @@ export default function CustomCursor() {
       if (r) {
         const scale = hovering ? 2.2 : pressing ? 0.75 : 1;
         r.style.transform = `translate3d(${ring.x - 18}px, ${ring.y - 18}px, 0) scale(${scale})`;
-        r.style.borderColor = hovering ? "rgba(34,211,238,0.9)" : "rgba(148,163,184,0.55)";
-        r.style.backgroundColor = hovering ? "rgba(34,211,238,0.12)" : "transparent";
+        r.style.borderColor = hovering ? "rgba(27,160,176,0.9)" : "rgba(138,155,168,0.55)";
+        r.style.backgroundColor = hovering ? "rgba(27,160,176,0.12)" : "transparent";
       }
     };
 
@@ -118,13 +118,13 @@ export default function CustomCursor() {
       <div
         ref={dotRef}
         aria-hidden
-        className="pointer-events-none fixed left-0 top-0 z-[9999] h-2 w-2 rounded-full bg-cyan shadow-[0_0_12px_rgba(34,211,238,0.95)] opacity-0 transition-opacity duration-200"
+        className="pointer-events-none fixed left-0 top-0 z-[9999] h-2 w-2 rounded-full bg-cyan shadow-[0_0_12px_rgba(27,160,176,0.95)] opacity-0 transition-opacity duration-200"
       />
       <div
         ref={ringRef}
         aria-hidden
         className="pointer-events-none fixed left-0 top-0 z-[9998] h-9 w-9 rounded-full border opacity-0 transition-[background-color,border-color] duration-200"
-        style={{ borderColor: "rgba(148,163,184,0.55)" }}
+        style={{ borderColor: "rgba(138,155,168,0.55)" }}
       />
     </>
   );

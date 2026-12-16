@@ -8,7 +8,7 @@ import TiltCard from "./TiltCard";
 
 export default function PricingCards() {
   return (
-    <div className="grid gap-6 lg:grid-cols-3">
+    <div className="grid grid-cols-1 gap-6 lg:grid-cols-3">
       {plans.map((plan, i) => (
         <motion.div
           key={plan.name}
@@ -20,19 +20,19 @@ export default function PricingCards() {
         >
           <TiltCard
             intensity={6}
-            className={`h-full rounded-[26px] ${
+            className={`h-full rounded-[28px] transition-shadow duration-300 hover:shadow-lift ${
               plan.highlighted
-                ? "bg-gradient-to-b from-cyan/20 via-surface to-surface p-[1.5px] shadow-glow"
-                : "border border-line/70 bg-surface/70"
+                ? "bg-gradient-to-b from-cyan via-cyan/30 to-surface p-[1.5px] shadow-glow"
+                : "border border-line/40 bg-white shadow-card"
             }`}
           >
             <div
-              className={`relative flex h-full flex-col rounded-[25px] p-7 ${
-                plan.highlighted ? "bg-surface/95" : ""
+              className={`relative flex h-full flex-col rounded-[27px] p-7 ${
+                plan.highlighted ? "bg-gradient-to-b from-white to-surface/70" : "bg-white"
               }`}
             >
               {plan.highlighted && (
-                <span className="absolute -top-3 left-7 inline-flex items-center gap-1.5 rounded-full bg-cyan px-3 py-1 text-[11px] font-semibold text-ink shadow-glow-sm">
+                <span className="absolute -top-3 left-7 inline-flex items-center gap-1.5 rounded-full bg-cyan px-3 py-1 text-[11px] font-semibold text-navy shadow-glow-sm">
                   <Sparkles size={12} /> Most schools choose this
                 </span>
               )}
@@ -70,7 +70,7 @@ export default function PricingCards() {
                   <li key={f} className="flex items-start gap-2.5 text-[13px] text-paper/90">
                     <Check
                       size={16}
-                      className={`mt-0.5 shrink-0 ${plan.highlighted ? "text-cyan" : "text-emerald-400"}`}
+                      className={`mt-0.5 shrink-0 ${plan.highlighted ? "text-cyan" : "text-cyan"}`}
                     />
                     {f}
                   </li>
@@ -82,7 +82,7 @@ export default function PricingCards() {
                 data-cursor="hover"
                 className={`group mt-8 inline-flex items-center justify-center gap-2 rounded-full px-6 py-3 text-sm font-semibold transition-all ${
                   plan.highlighted
-                    ? "bg-cyan text-ink shadow-glow hover:bg-cyan-soft"
+                    ? "bg-cyan text-navy shadow-glow hover:bg-cyan-soft"
                     : "border border-line/80 text-paper hover:border-cyan/60 hover:text-cyan"
                 }`}
               >

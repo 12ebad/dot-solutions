@@ -80,7 +80,7 @@ export default function ParticleField({
 
         ctx.beginPath();
         ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
-        ctx.fillStyle = "rgba(34, 211, 238, 0.55)";
+        ctx.fillStyle = "rgba(27,160,176,0.55)";
         ctx.fill();
       }
 
@@ -93,7 +93,7 @@ export default function ParticleField({
             ctx.beginPath();
             ctx.moveTo(a.x, a.y);
             ctx.lineTo(b.x, b.y);
-            ctx.strokeStyle = `rgba(34, 211, 238, ${(1 - d / 120) * 0.16})`;
+            ctx.strokeStyle = `rgba(27,160,176,${(1 - d / 120) * 0.16})`;
             ctx.lineWidth = 1;
             ctx.stroke();
           }

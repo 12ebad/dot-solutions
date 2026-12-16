@@ -35,7 +35,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#020617",
+  themeColor: "#0A2A4A",
 };
 
 const jakarta = Plus_Jakarta_Sans({

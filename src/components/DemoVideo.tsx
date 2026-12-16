@@ -70,7 +70,7 @@ export default function DemoVideo() {
         </Reveal>
 
         <Reveal delay={0.1} className="mt-8">
-          <div className="glass relative overflow-hidden rounded-[28px] p-2 shadow-[0_28px_100px_rgba(2,6,23,0.65)]">
+          <div className="glass relative overflow-hidden rounded-[28px] p-2 shadow-[0_28px_100px_rgba(10,42,74,0.65)]">
             <div className="relative aspect-[16/10] overflow-hidden rounded-[22px] bg-ink">
               <video
                 ref={videoRef}
@@ -91,7 +91,7 @@ export default function DemoVideo() {
                   aria-label="Play the 45-second product tour"
                   className="group absolute inset-0 grid place-items-center bg-gradient-to-t from-ink/90 via-ink/15 to-ink/10"
                 >
-                  <span className="relative grid h-20 w-20 place-items-center rounded-full bg-cyan text-ink shadow-glow transition-transform duration-300 group-hover:scale-110 sm:h-24 sm:w-24">
+                  <span className="relative grid h-20 w-20 place-items-center rounded-full bg-cyan text-navy shadow-glow transition-transform duration-300 group-hover:scale-110 sm:h-24 sm:w-24">
                     <span className="absolute inset-0 animate-ping rounded-full bg-cyan/35" />
                     <Play
                       size={30}
@@ -120,7 +120,7 @@ export default function DemoVideo() {
                   className={`inline-flex items-center gap-2 rounded-full border px-3.5 py-2 text-[12px] font-medium transition-colors ${
                     isActive
                       ? "border-cyan/50 bg-cyan/15 text-cyan"
-                      : "border-line/80 bg-white/[0.02] text-mist hover:border-cyan/40 hover:text-paper"
+                      : "border-line/80 bg-surface/60 text-mist hover:border-cyan/40 hover:text-paper"
                   }`}
                 >
                   <span className="font-mono text-[10px] opacity-70">

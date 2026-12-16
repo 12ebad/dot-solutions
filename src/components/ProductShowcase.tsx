@@ -30,9 +30,9 @@ const attendance = [
 
 const ageing = [
   { label: "0–30 days", value: 72, tone: "bg-cyan" },
-  { label: "31–60 days", value: 48, tone: "bg-sky-500" },
-  { label: "61–90 days", value: 26, tone: "bg-amber-400" },
-  { label: "90+ days", value: 12, tone: "bg-rose-400" },
+  { label: "31–60 days", value: 48, tone: "bg-cyan" },
+  { label: "61–90 days", value: 26, tone: "bg-cyan" },
+  { label: "90+ days", value: 12, tone: "bg-cyan" },
 ];
 
 const journal = [
@@ -65,7 +65,7 @@ function Kpi({
       <p className="mt-1.5 font-mono text-xl font-semibold text-paper">{value}</p>
       <p
         className={`mt-1 text-[11px] font-medium ${
-          positive ? "text-emerald-400" : "text-amber-400"
+          positive ? "text-cyan" : "text-cyan"
         }`}
       >
         {delta}
@@ -83,18 +83,18 @@ function DashboardView() {
         <Kpi label="Classes" value="42" delta="All sections active" />
         <Kpi label="Collected" value="PKR 4.8M" delta="+8.2% vs last month" />
       </div>
-      <div className="grid gap-4 lg:grid-cols-5">
+      <div className="grid grid-cols-1 gap-4 lg:grid-cols-5">
         <div className="rounded-2xl border border-line/70 bg-ink/50 p-5 lg:col-span-3">
           <div className="flex items-center justify-between">
             <p className="text-sm font-semibold text-paper">Attendance this week</p>
-            <span className="rounded-full bg-emerald-400/10 px-2.5 py-1 text-[11px] font-medium text-emerald-400">
+            <span className="rounded-full bg-cyan/10 px-2.5 py-1 text-[11px] font-medium text-cyan">
               Avg 92.6%
             </span>
           </div>
           <div className="mt-6 flex h-40 items-end gap-4">
             {attendance.map((a) => (
               <div key={a.day} className="flex flex-1 flex-col items-center gap-2">
-                <div className="relative flex h-32 w-full items-end overflow-hidden rounded-xl bg-white/5">
+                <div className="relative flex h-32 w-full items-end overflow-hidden rounded-xl bg-surface">
                   <motion.div
                     initial={{ height: 0 }}
                     animate={{ height: `${a.value}%` }}
@@ -124,7 +124,7 @@ function DashboardView() {
                   <span className="text-mist">{b.name}</span>
                   <span className="font-mono text-paper">{b.pct}%</span>
                 </div>
-                <div className="mt-1.5 h-1.5 rounded-full bg-white/5">
+                <div className="mt-1.5 h-1.5 rounded-full bg-surface">
                   <div
                     className="h-full rounded-full bg-gradient-to-r from-navy to-cyan"
                     style={{ width: `${b.pct}%` }}
@@ -147,7 +147,7 @@ function FeesView() {
         <Kpi label="Pending" value="PKR 0.94M" delta="142 invoices open" positive={false} />
         <Kpi label="Overdue" value="PKR 0.21M" delta="38 reminders sent" positive={false} />
       </div>
-      <div className="grid gap-4 lg:grid-cols-5">
+      <div className="grid grid-cols-1 gap-4 lg:grid-cols-5">
         <div className="rounded-2xl border border-line/70 bg-ink/50 p-5 lg:col-span-3">
           <p className="text-sm font-semibold text-paper">Receivables ageing</p>
           <ul className="mt-5 space-y-4">
@@ -157,7 +157,7 @@ function FeesView() {
                   <span className="text-mist">{row.label}</span>
                   <span className="font-mono text-paper">PKR {(row.value / 10).toFixed(1)}M</span>
                 </div>
-                <div className="mt-1.5 h-2 rounded-full bg-white/5">
+                <div className="mt-1.5 h-2 rounded-full bg-surface">
                   <motion.div
                     initial={{ width: 0 }}
                     animate={{ width: `${row.value}%` }}
@@ -180,7 +180,7 @@ function FeesView() {
             ].map((r) => (
               <li
                 key={r.name}
-                className="flex items-center justify-between rounded-xl border border-line/60 bg-white/[0.02] px-3 py-2.5"
+                className="flex items-center justify-between rounded-xl border border-line/60 bg-surface/60 px-3 py-2.5"
               >
                 <div>
                   <p className="text-[13px] font-medium text-paper">{r.name}</p>
@@ -190,7 +190,7 @@ function FeesView() {
                   <p className="font-mono text-[12px] text-paper">PKR {r.amt}</p>
                   <p
                     className={`text-[10px] font-medium ${
-                      r.paid ? "text-emerald-400" : "text-amber-400"
+                      r.paid ? "text-cyan" : "text-cyan"
                     }`}
                   >
                     {r.paid ? "Paid at desk" : "Pending"}
@@ -213,17 +213,17 @@ function FinanceView() {
         <Kpi label="Fee receivables" value="PKR 1.15M" delta="Ageing tracked" positive={false} />
         <Kpi label="Payables" value="PKR 0.68M" delta="12 vendor bills" positive={false} />
       </div>
-      <div className="grid gap-4 lg:grid-cols-5">
+      <div className="grid grid-cols-1 gap-4 lg:grid-cols-5">
         <div className="rounded-2xl border border-line/70 bg-ink/50 p-5 lg:col-span-3">
           <div className="flex items-center justify-between">
             <p className="text-sm font-semibold text-paper">Journal entries</p>
-            <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-400/10 px-2.5 py-1 text-[11px] font-medium text-emerald-400">
+            <span className="inline-flex items-center gap-1.5 rounded-full bg-cyan/10 px-2.5 py-1 text-[11px] font-medium text-cyan">
               <CheckCircle2 size={12} /> Balanced
             </span>
           </div>
           <div className="mt-4 overflow-hidden rounded-xl border border-line/60">
             <table className="w-full text-left text-[12px]">
-              <thead className="bg-white/[0.03] text-[10px] uppercase tracking-wider text-mist">
+              <thead className="bg-surface/70 text-[10px] uppercase tracking-wider text-mist">
                 <tr>
                   <th className="px-3 py-2 font-medium">Entry</th>
                   <th className="px-3 py-2 font-medium">Account</th>
@@ -236,7 +236,7 @@ function FinanceView() {
                     <td className="px-3 py-2.5 text-paper">{j.entry}</td>
                     <td className="px-3 py-2.5 text-mist">{j.account}</td>
                     <td className="px-3 py-2.5 text-right">
-                      <span className="rounded-full bg-emerald-400/10 px-2 py-0.5 text-[10px] font-medium text-emerald-400">
+                      <span className="rounded-full bg-cyan/10 px-2 py-0.5 text-[10px] font-medium text-cyan">
                         {j.status}
                       </span>
                     </td>
@@ -261,7 +261,7 @@ function FinanceView() {
                   <span>{m.label}</span>
                   <span className="font-mono text-paper">{m.pct}%</span>
                 </div>
-                <div className="mt-1 h-1.5 rounded-full bg-white/5">
+                <div className="mt-1 h-1.5 rounded-full bg-surface">
                   <motion.div
                     initial={{ width: 0 }}
                     animate={{ width: `${m.pct}%` }}
@@ -286,7 +286,7 @@ function PayrollView() {
         <Kpi label="Net payroll" value="PKR 9.42M" delta="FBR bands applied" />
         <Kpi label="Bank details" value="Encrypted" delta="Field-level encryption" />
       </div>
-      <div className="grid gap-4 lg:grid-cols-5">
+      <div className="grid grid-cols-1 gap-4 lg:grid-cols-5">
         <div className="space-y-2.5 rounded-2xl border border-line/70 bg-ink/50 p-5 lg:col-span-2">
           <p className="mb-1 text-sm font-semibold text-paper">Readiness checks</p>
           {[
@@ -297,9 +297,9 @@ function PayrollView() {
           ].map((c) => (
             <div
               key={c}
-              className="flex items-center gap-2.5 rounded-xl border border-line/60 bg-white/[0.02] px-3 py-2.5 text-[12px] text-paper"
+              className="flex items-center gap-2.5 rounded-xl border border-line/60 bg-surface/60 px-3 py-2.5 text-[12px] text-paper"
             >
-              <CheckCircle2 size={15} className="shrink-0 text-emerald-400" />
+              <CheckCircle2 size={15} className="shrink-0 text-cyan" />
               {c}
             </div>
           ))}
@@ -310,7 +310,7 @@ function PayrollView() {
             {payrollRuns.map((r) => (
               <div
                 key={r.month}
-                className="flex items-center justify-between rounded-xl border border-line/60 bg-white/[0.02] px-4 py-3"
+                className="flex items-center justify-between rounded-xl border border-line/60 bg-surface/60 px-4 py-3"
               >
                 <div>
                   <p className="text-[13px] font-medium text-paper">{r.month}</p>
@@ -318,7 +318,7 @@ function PayrollView() {
                 </div>
                 <div className="text-right">
                   <p className="font-mono text-[12px] text-paper">{r.net}</p>
-                  <p className="text-[10px] font-medium text-emerald-400">{r.status}</p>
+                  <p className="text-[10px] font-medium text-cyan">{r.status}</p>
                 </div>
               </div>
             ))}
@@ -333,7 +333,7 @@ export default function ProductShowcase() {
   const [active, setActive] = useState<TabId>("dashboard");
 
   return (
-    <div className="glass relative overflow-hidden rounded-[28px] p-4 shadow-[0_24px_90px_rgba(2,6,23,0.6)] sm:p-6">
+    <div className="glass relative overflow-hidden rounded-[28px] p-4 shadow-[0_24px_90px_rgba(10,42,74,0.6)] sm:p-6">
       <div
         aria-hidden
         className="pointer-events-none absolute -left-24 -top-24 h-72 w-72 rounded-full bg-cyan/10 blur-3xl"
@@ -341,9 +341,9 @@ export default function ProductShowcase() {
       <div className="mb-5 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
         <div className="flex items-center gap-2.5">
           <div className="flex gap-1.5">
-            <span className="h-2.5 w-2.5 rounded-full bg-rose-400/70" />
-            <span className="h-2.5 w-2.5 rounded-full bg-amber-400/70" />
-            <span className="h-2.5 w-2.5 rounded-full bg-emerald-400/70" />
+            <span className="h-2.5 w-2.5 rounded-full bg-cyan/70" />
+            <span className="h-2.5 w-2.5 rounded-full bg-cyan/70" />
+            <span className="h-2.5 w-2.5 rounded-full bg-cyan/70" />
           </div>
           <span className="rounded-full border border-line/70 bg-ink/60 px-3 py-1 font-mono text-[11px] text-mist">
             app.northfield.school
@@ -363,7 +363,7 @@ export default function ProductShowcase() {
                 onClick={() => setActive(t.id)}
                 data-cursor="hover"
                 className={`inline-flex items-center gap-1.5 rounded-lg px-3 py-2 text-[12px] font-medium transition-colors ${
-                  isActive ? "bg-cyan text-ink" : "text-mist hover:text-paper"
+                  isActive ? "bg-cyan text-navy" : "text-mist hover:text-paper"
                 }`}
               >
                 <Icon size={14} />

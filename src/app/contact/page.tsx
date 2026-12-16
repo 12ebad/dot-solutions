@@ -92,10 +92,10 @@ export default function ContactPage() {
       </section>
 
       <section className="mx-auto max-w-7xl px-6 pb-20">
-        <div className="grid gap-6 lg:grid-cols-5">
+        <div className="grid grid-cols-1 gap-6 lg:grid-cols-5">
           {/* Form */}
           <Reveal className="lg:col-span-3">
-            <div className="glass relative overflow-hidden rounded-[32px] p-7 sm:p-9">
+            <div className="glass relative overflow-hidden rounded-[32px] p-5 sm:p-9">
               <div
                 aria-hidden
                 className="pointer-events-none absolute -right-20 -top-20 h-56 w-56 rounded-full bg-cyan/10 blur-3xl"
@@ -108,7 +108,7 @@ export default function ContactPage() {
                     animate={{ opacity: 1, y: 0 }}
                     className="relative"
                   >
-                    <div className="grid h-14 w-14 place-items-center rounded-2xl bg-emerald-400/15 text-emerald-400">
+                    <div className="grid h-14 w-14 place-items-center rounded-2xl bg-cyan/15 text-cyan">
                       <CheckCircle2 size={28} />
                     </div>
                     <h2 className="mt-5 text-2xl font-extrabold tracking-tight text-paper">
@@ -124,7 +124,7 @@ export default function ContactPage() {
                         href={`mailto:${contact.email}?subject=${encodeURIComponent(
                           `Demo request — ${submitted.school}`,
                         )}`}
-                        className="inline-flex items-center gap-2 rounded-full bg-cyan px-5 py-3 text-sm font-semibold text-ink shadow-glow transition-colors hover:bg-cyan-soft"
+                        className="inline-flex items-center gap-2 rounded-full bg-cyan px-5 py-3 text-sm font-semibold text-navy shadow-glow transition-colors hover:bg-cyan-soft"
                       >
                         <Mail size={16} /> Email us
                       </a>
@@ -166,7 +166,7 @@ export default function ContactPage() {
                       </h2>
                     </div>
 
-                    <div className="grid gap-4 sm:grid-cols-2">
+                    <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                       <div>
                         <label htmlFor="name" className="mb-1.5 block text-[13px] font-medium text-paper">
                           Your name
@@ -176,11 +176,11 @@ export default function ContactPage() {
                           {...register("name")}
                           placeholder="e.g. Ahmed Khan"
                           className={`w-full rounded-xl border bg-ink/60 px-4 py-3 text-sm text-paper outline-none transition-colors placeholder:text-mist/60 focus:border-cyan/70 ${
-                            errors.name ? "border-rose-400/70" : "border-line/80"
+                            errors.name ? "border-cyan/70" : "border-line/80"
                           }`}
                         />
                         {errors.name && (
-                          <p className="mt-1.5 text-xs text-rose-400">{errors.name.message}</p>
+                          <p className="mt-1.5 text-xs text-cyan">{errors.name.message}</p>
                         )}
                       </div>
                       <div>
@@ -192,16 +192,16 @@ export default function ContactPage() {
                           {...register("school")}
                           placeholder="e.g. Northfield School"
                           className={`w-full rounded-xl border bg-ink/60 px-4 py-3 text-sm text-paper outline-none transition-colors placeholder:text-mist/60 focus:border-cyan/70 ${
-                            errors.school ? "border-rose-400/70" : "border-line/80"
+                            errors.school ? "border-cyan/70" : "border-line/80"
                           }`}
                         />
                         {errors.school && (
-                          <p className="mt-1.5 text-xs text-rose-400">{errors.school.message}</p>
+                          <p className="mt-1.5 text-xs text-cyan">{errors.school.message}</p>
                         )}
                       </div>
                     </div>
 
-                    <div className="grid gap-4 sm:grid-cols-2">
+                    <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                       <div>
                         <label htmlFor="email" className="mb-1.5 block text-[13px] font-medium text-paper">
                           Email
@@ -212,11 +212,11 @@ export default function ContactPage() {
                           {...register("email")}
                           placeholder="you@school.edu.pk"
                           className={`w-full rounded-xl border bg-ink/60 px-4 py-3 text-sm text-paper outline-none transition-colors placeholder:text-mist/60 focus:border-cyan/70 ${
-                            errors.email ? "border-rose-400/70" : "border-line/80"
+                            errors.email ? "border-cyan/70" : "border-line/80"
                           }`}
                         />
                         {errors.email && (
-                          <p className="mt-1.5 text-xs text-rose-400">{errors.email.message}</p>
+                          <p className="mt-1.5 text-xs text-cyan">{errors.email.message}</p>
                         )}
                       </div>
                       <div>
@@ -228,11 +228,11 @@ export default function ContactPage() {
                           {...register("phone")}
                           placeholder="+92 300 0000000"
                           className={`w-full rounded-xl border bg-ink/60 px-4 py-3 text-sm text-paper outline-none transition-colors placeholder:text-mist/60 focus:border-cyan/70 ${
-                            errors.phone ? "border-rose-400/70" : "border-line/80"
+                            errors.phone ? "border-cyan/70" : "border-line/80"
                           }`}
                         />
                         {errors.phone && (
-                          <p className="mt-1.5 text-xs text-rose-400">{errors.phone.message}</p>
+                          <p className="mt-1.5 text-xs text-cyan">{errors.phone.message}</p>
                         )}
                       </div>
                     </div>
@@ -262,11 +262,11 @@ export default function ContactPage() {
                         {...register("message")}
                         placeholder="Tell us about the modules you use today, your fee structure, or anything you want to cover in the demo."
                         className={`w-full resize-y rounded-xl border bg-ink/60 px-4 py-3 text-sm text-paper outline-none transition-colors placeholder:text-mist/60 focus:border-cyan/70 ${
-                          errors.message ? "border-rose-400/70" : "border-line/80"
+                          errors.message ? "border-cyan/70" : "border-line/80"
                         }`}
                       />
                       {errors.message && (
-                        <p className="mt-1.5 text-xs text-rose-400">{errors.message.message}</p>
+                        <p className="mt-1.5 text-xs text-cyan">{errors.message.message}</p>
                       )}
                     </div>
 
@@ -274,7 +274,7 @@ export default function ContactPage() {
                       type="submit"
                       disabled={isSubmitting}
                       data-cursor="hover"
-                      className="group inline-flex items-center justify-center gap-2 rounded-full bg-cyan px-7 py-3.5 text-sm font-semibold text-ink shadow-glow transition-all hover:bg-cyan-soft hover:shadow-[0_0_55px_rgba(34,211,238,0.45)] disabled:opacity-60"
+                      className="group inline-flex items-center justify-center gap-2 rounded-full bg-cyan px-7 py-3.5 text-sm font-semibold text-navy shadow-glow transition-all hover:bg-cyan-soft hover:shadow-[0_0_55px_rgba(27,160,176,0.45)] disabled:opacity-60"
                     >
                       {isSubmitting ? (
                         "Preparing request..."
@@ -334,30 +334,30 @@ export default function ContactPage() {
                   <a
                     key={c.label}
                     href={c.href}
-                    {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
-                    data-cursor="hover"
-                    className="glass group flex items-center gap-4 rounded-3xl p-5 transition-colors hover:border-cyan/40"
+                    target={external ? "_blank" : undefined}
+                    rel={external ? "noopener noreferrer" : undefined}
+                    className="glass group flex items-center gap-3 rounded-3xl p-4 transition-colors hover:border-cyan/40 sm:gap-4 sm:p-5"
                   >
                     <span className="grid h-11 w-11 shrink-0 place-items-center rounded-2xl bg-cyan/10 text-cyan transition-transform group-hover:scale-110">
                       <Icon size={20} />
                     </span>
-                    <span>
+                    <span className="min-w-0 flex-1">
                       <span className="block text-[11px] uppercase tracking-wider text-mist">
                         {c.label}
                       </span>
-                      <span className="block text-sm font-semibold text-paper group-hover:text-cyan">
+                      <span className="block break-words text-sm font-semibold text-paper group-hover:text-cyan">
                         {c.value}
                       </span>
                     </span>
                     <ArrowRight
                       size={16}
-                      className="ml-auto text-mist transition-transform group-hover:translate-x-1 group-hover:text-cyan"
+                      className="ml-auto shrink-0 text-mist transition-transform group-hover:translate-x-1 group-hover:text-cyan"
                     />
                   </a>
                 );
               })}
 
-              <div className="glass relative flex-1 overflow-hidden rounded-3xl p-6">
+              <div className="glass relative flex-1 overflow-hidden rounded-3xl p-5 sm:p-6">
                 <div
                   aria-hidden
                   className="pointer-events-none absolute -bottom-16 -right-16 h-48 w-48 rounded-full bg-cyan/15 blur-3xl"
@@ -372,13 +372,13 @@ export default function ContactPage() {
                     {contact.hours}
                   </div>
 
-                  <div className="relative mt-6 h-64 overflow-hidden rounded-2xl border border-line/70 bg-ink/60">
+                  <div className="relative mt-6 h-56 overflow-hidden rounded-2xl border border-line/70 bg-ink/60 sm:h-64">
                     <div className="grid-bg absolute inset-0 opacity-40" aria-hidden />
                     <div className="absolute inset-0">
                       <Globe3D />
                     </div>
-                    <div className="pointer-events-none absolute inset-x-0 bottom-0 flex items-end justify-between gap-3 bg-gradient-to-t from-ink/95 via-ink/50 to-transparent p-4">
-                      <div>
+                    <div className="pointer-events-none absolute inset-x-0 bottom-0 flex flex-wrap items-end justify-between gap-3 bg-gradient-to-t from-ink/95 via-ink/50 to-transparent p-4">
+                      <div className="min-w-0">
                         <p className="font-mono text-[10px] uppercase tracking-wider text-mist">
                           Located in
                         </p>
