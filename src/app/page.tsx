@@ -7,7 +7,6 @@ import { useRef, useState } from "react";
 import {
   ArrowRight,
   ArrowUpRight,
-  Bell,
   CalendarCheck,
   CheckCircle2,
   Database,
@@ -23,7 +22,6 @@ import {
   Star,
   Users,
   Wallet,
-  Zap,
 } from "lucide-react";
 import ParticleField from "@/components/ParticleField";
 import Reveal from "@/components/Reveal";
@@ -34,9 +32,9 @@ import SectionHeading from "@/components/SectionHeading";
 import ProductShowcase from "@/components/ProductShowcase";
 import PricingCards from "@/components/PricingCards";
 import AuroraShader from "@/components/AuroraShader";
+import HeroHologram from "@/components/HeroHologram";
 import { modules } from "@/lib/data";
 
-const Hero3D = dynamic(() => import("@/components/Hero3D"), { ssr: false });
 const ModuleOrbit3D = dynamic(() => import("@/components/ModuleOrbit3D"), {
   ssr: false,
 });
@@ -61,21 +59,49 @@ const security = [
     title: "Your own database",
     text: "Each school connects its own Supabase project. There is no shared school database and no cross-school data to leak.",
     icon: Database,
+    pill: "Isolated",
+    from: "#EFF6FF",
+    to: "#DBEAFE",
+    accent: "#3B82F6",
+    border: "#BFDBFE",
+    shadow: "rgba(59,130,246,0.28)",
+    glow: "rgba(59,130,246,0.22)",
   },
   {
     title: "Role based access",
     text: "Admin, finance, teacher, student and parent roles each see their own routes and their own records.",
     icon: Lock,
+    pill: "4 Roles",
+    from: "#F5F3FF",
+    to: "#EDE9FE",
+    accent: "#8B5CF6",
+    border: "#DDD6FE",
+    shadow: "rgba(139,92,246,0.28)",
+    glow: "rgba(139,92,246,0.22)",
   },
   {
     title: "Sensitive data protected",
     text: "Payroll bank account details are encrypted, and database row level security is part of the design.",
     icon: ShieldCheck,
+    pill: "Encrypted",
+    from: "#ECFDF5",
+    to: "#D1FAE5",
+    accent: "#10B981",
+    border: "#A7F3D0",
+    shadow: "rgba(16,185,129,0.28)",
+    glow: "rgba(16,185,129,0.22)",
   },
   {
     title: "Every change logged",
     text: "Mutations write an audit log. Closed accounting periods cannot be edited in place, and corrections are posted as reversals.",
     icon: FileCheck2,
+    pill: "Full History",
+    from: "#FFF7ED",
+    to: "#FFEDD5",
+    accent: "#F97316",
+    border: "#FED7AA",
+    shadow: "rgba(249,115,22,0.28)",
+    glow: "rgba(249,115,22,0.22)",
   },
 ];
 
@@ -408,7 +434,7 @@ function RoleSwitcher() {
                   className="overflow-hidden"
                 >
                   <div
-                    className="mt-4 flex items-center gap-4 rounded-2xl border bg-white p-4"
+                    className="mt-4 flex flex-wrap items-center gap-4 rounded-2xl border bg-white p-4 sm:flex-nowrap"
                     style={{ borderColor: `${role.accent}33`, boxShadow: "0 10px 28px -18px rgba(10,42,74,0.25)" }}
                   >
                     <span className="grid h-11 w-11 shrink-0 place-items-center rounded-2xl" style={{ backgroundColor: role.soft, color: role.accent }}>
@@ -422,7 +448,7 @@ function RoleSwitcher() {
                         Access follows the role. A parent should not see payroll. A teacher should not see chart of accounts.
                       </p>
                     </div>
-                    <span className="ml-auto hidden rounded-full px-2.5 py-1 text-[10px] font-bold tracking-[0.1em] sm:inline-flex" style={{ backgroundColor: role.soft, color: role.accent }}>
+                    <span className="inline-flex rounded-full px-2.5 py-1 text-[10px] font-bold tracking-[0.1em] sm:ml-auto" style={{ backgroundColor: role.soft, color: role.accent }}>
                       LOCKED
                     </span>
                   </div>
@@ -486,7 +512,7 @@ function RoleSwitcher() {
                   <div className="rounded-b-[20px] border border-[#0A2A4A]/10 bg-white p-4 shadow-[0_24px_60px_-20px_rgba(10,42,74,0.28)] sm:p-5">
                     <div className="flex flex-wrap gap-3">
                       {role.screenRows.map((row) => (
-                        <div key={row.label} className="min-w-[140px] flex-1 rounded-2xl border border-[#EEF2F6] p-4" style={{ backgroundColor: role.soft }}>
+                        <div key={row.label} className="min-w-[min(140px,100%)] flex-1 rounded-2xl border border-[#EEF2F6] p-4" style={{ backgroundColor: role.soft }}>
                           <p className="text-[11px] text-[#5A6B7C]">{row.label}</p>
                           <p className="mt-2 text-lg font-bold" style={{ color: "#0A2A4A" }}>{row.value}</p>
                           <div className="mt-3 h-1.5 overflow-hidden rounded-full bg-white">
@@ -807,16 +833,16 @@ export default function HomePage() {
   return (
     <>
       {/* HERO */}
-      <section className="mesh-bg relative overflow-hidden">
-        <div aria-hidden className="pointer-events-none absolute inset-0">
+      <section className="mesh-bg relative overflow-visible">
+        <div aria-hidden className="pointer-events-none absolute inset-0 overflow-hidden">
           <div className="grid-bg absolute inset-0 opacity-60 [mask-image:radial-gradient(ellipse_at_center,black_25%,transparent_75%)]" />
-          <div className="absolute -top-40 left-1/2 h-[520px] w-[820px] -translate-x-1/2 rounded-full bg-cyan/10 blur-[120px]" />
+          <div className="absolute -top-40 left-1/2 h-[520px] w-[min(820px,140vw)] -translate-x-1/2 rounded-full bg-cyan/10 blur-[120px]" />
           <div className="absolute -left-32 top-1/3 h-72 w-72 rounded-full bg-navy/10 blur-[100px]" />
           <ParticleField className="opacity-70" />
         </div>
 
-        <div className="relative mx-auto grid grid-cols-1 max-w-7xl items-center gap-12 px-6 pb-16 pt-10 lg:grid-cols-12 lg:pb-24 lg:pt-14">
-          <div className="lg:col-span-7">
+        <div className="relative mx-auto grid grid-cols-1 max-w-7xl items-center gap-10 overflow-visible px-6 pb-16 pt-8 lg:grid-cols-2 lg:gap-8 lg:pb-20 lg:pt-12">
+          <div>
             <motion.div
               initial={{ opacity: 0, y: 18 }}
               animate={{ opacity: 1, y: 0 }}
@@ -880,92 +906,11 @@ export default function HomePage() {
             </motion.div>
           </div>
 
-          {/* 3D scene + floating cards */}
-          <div className="relative lg:col-span-5">
-            <motion.div
-              initial={{ opacity: 0, scale: 0.92 }}
-              animate={{ opacity: 1, scale: 1 }}
-              transition={{ duration: 1, delay: 0.15, ease: [0.22, 1, 0.36, 1] }}
-              className="relative mx-auto aspect-square w-full max-w-[540px]"
-            >
-              <div
-                aria-hidden
-                className="absolute inset-8 rounded-full bg-cyan/15 blur-[70px]"
-              />
-              <div
-                aria-hidden
-                className="absolute inset-4 rounded-full border border-cyan/20"
-              />
-              <div
-                aria-hidden
-                className="absolute inset-10 rounded-full border border-dashed border-cyan/20 animate-spin-slow"
-              />
-              <Hero3D />
-
-              <motion.div
-                initial={{ opacity: 0, x: -20 }}
-                animate={{ opacity: 1, x: 0 }}
-                transition={{ delay: 0.6, duration: 0.7 }}
-                className="animate-float glass absolute -left-2 bottom-2 w-[200px] rounded-2xl p-3.5 shadow-[0_18px_50px_rgba(10,42,74,0.6)] sm:left-0 sm:w-[220px]"
-              >
-                <div className="flex items-center justify-between text-[10px] text-mist">
-                  <span className="font-semibold uppercase tracking-wider text-cyan">
-                    Fee desk
-                  </span>
-                  <span>Tuesday, 10:42</span>
-                </div>
-                <div className="mt-2.5 flex items-center gap-2.5">
-                  <span className="grid h-8 w-8 place-items-center rounded-full bg-cyan/15 text-[10px] font-bold text-cyan">
-                    AK
-                  </span>
-                  <div>
-                    <p className="text-[12px] font-semibold text-paper">Ayesha Khan</p>
-                    <p className="text-[10px] text-mist">Class 7-B · Receipt</p>
-                  </div>
-                </div>
-                <div className="mt-3 space-y-1 text-[11px]">
-                  <div className="flex justify-between text-mist">
-                    <span>Tuition fee</span>
-                    <span className="font-mono text-paper">PKR 16,500</span>
-                  </div>
-                  <div className="flex justify-between text-mist">
-                    <span>Transport</span>
-                    <span className="font-mono text-paper">PKR 2,000</span>
-                  </div>
-                  <div className="flex justify-between border-t border-line/70 pt-1.5 font-semibold text-paper">
-                    <span>Total received</span>
-                    <span className="font-mono text-cyan">PKR 18,500</span>
-                  </div>
-                </div>
-              </motion.div>
-
-              <motion.div
-                initial={{ opacity: 0, y: -14 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: 0.8, duration: 0.6 }}
-                className="animate-float glass absolute -right-1 top-6 flex items-center gap-2 rounded-full px-3.5 py-2 text-[11px] font-medium text-paper shadow-glow-sm [animation-delay:-2s] sm:right-0"
-              >
-                <Zap size={13} className="text-cyan" />
-                Ledger balanced
-              </motion.div>
-
-              <motion.div
-                initial={{ opacity: 0, y: 14 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: 0.95, duration: 0.6 }}
-                className="animate-float glass absolute bottom-20 right-0 hidden items-center gap-2 rounded-full px-3.5 py-2 text-[11px] font-medium text-paper shadow-glow-sm [animation-delay:-4s] sm:flex"
-              >
-                <Bell size={13} className="text-cyan" />
-                Attendance synced
-              </motion.div>
-
-              <span className="pointer-events-none absolute bottom-0 left-1/2 hidden -translate-x-1/2 items-center gap-1.5 text-[10px] uppercase tracking-[0.22em] text-mist/60 sm:flex">
-                Drag to rotate
-              </span>
-            </motion.div>
+          {/* Hologram command center */}
+          <div className="relative overflow-visible">
+            <HeroHologram />
           </div>
         </div>
-
         {/* MARQUEE */}
         <div className="relative border-y border-line/60 bg-surface/30 py-4">
           <div className="flex overflow-hidden [mask-image:linear-gradient(90deg,transparent,black_12%,black_88%,transparent)]">
@@ -1155,8 +1100,8 @@ export default function HomePage() {
       </section>
 
       {/* SECURITY */}
-      <section className="relative overflow-hidden py-16 lg:py-24">
-        <div aria-hidden className="pointer-events-none absolute left-1/2 top-1/2 h-[440px] w-[900px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-cyan/[0.07] blur-[110px]" />
+      <section className="relative overflow-hidden bg-[#EEF2F6] py-16 lg:py-24">
+        <div aria-hidden className="pointer-events-none absolute left-1/2 top-0 h-[420px] w-[min(900px,140vw)] -translate-x-1/2 rounded-full bg-white/70 blur-[90px]" />
         <div className="relative mx-auto max-w-7xl px-6">
           <Reveal>
             <SectionHeading
@@ -1166,17 +1111,54 @@ export default function HomePage() {
             />
           </Reveal>
 
-          <div className="mt-12 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="mt-12 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
             {security.map((s, i) => {
               const Icon = s.icon;
               return (
                 <Reveal key={s.title} delay={i * 0.08}>
-                  <div className="glass h-full rounded-3xl p-6">
-                    <div className="grid h-11 w-11 place-items-center rounded-2xl bg-cyan/10 text-cyan">
-                      <Icon size={20} />
+                  <div
+                    className="group relative flex h-full flex-col overflow-hidden rounded-[28px] border p-8 transition-all duration-300 hover:-translate-y-2"
+                    style={{
+                      backgroundImage: `linear-gradient(180deg, ${s.from} 0%, ${s.to} 100%)`,
+                      borderColor: s.border,
+                      boxShadow: `0 8px 24px -16px ${s.shadow}`,
+                    }}
+                    onMouseEnter={(e) => {
+                      e.currentTarget.style.boxShadow = `0 24px 50px -18px ${s.shadow}`;
+                    }}
+                    onMouseLeave={(e) => {
+                      e.currentTarget.style.boxShadow = `0 8px 24px -16px ${s.shadow}`;
+                    }}
+                  >
+                    <div
+                      aria-hidden
+                      className="pointer-events-none absolute -right-10 -top-10 h-36 w-36 rounded-full blur-2xl"
+                      style={{ backgroundColor: s.glow }}
+                    />
+                    <div
+                      aria-hidden
+                      className="pointer-events-none absolute -bottom-8 -left-8 h-24 w-24 rounded-full blur-xl"
+                      style={{ backgroundColor: s.glow }}
+                    />
+
+                    <div
+                      className="relative grid h-14 w-14 place-items-center rounded-2xl text-white transition-transform duration-300 group-hover:scale-110"
+                      style={{ backgroundColor: s.accent, boxShadow: `0 14px 28px -12px ${s.shadow}` }}
+                    >
+                      <Icon size={24} />
                     </div>
-                    <h3 className="mt-5 text-base font-bold text-paper">{s.title}</h3>
-                    <p className="mt-2 text-[13px] leading-relaxed text-mist">{s.text}</p>
+
+                    <h3 className="relative mt-6 text-xl font-bold leading-snug text-[#0A2A4A]">{s.title}</h3>
+                    <p className="relative mt-3 text-[14px] leading-7 text-[#5A6B7C]">{s.text}</p>
+
+                    <div className="relative mt-6">
+                      <span
+                        className="inline-flex items-center rounded-full border px-3 py-1 text-[11px] font-semibold"
+                        style={{ color: s.accent, borderColor: s.border, backgroundColor: "rgba(255,255,255,0.55)" }}
+                      >
+                        {s.pill}
+                      </span>
+                    </div>
                   </div>
                 </Reveal>
               );

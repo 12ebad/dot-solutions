@@ -25,7 +25,7 @@ export default function Footer() {
     <footer className="relative z-10 mt-24 overflow-hidden rounded-t-[36px] border-t border-white/10 bg-navy">
       <div
         aria-hidden
-        className="pointer-events-none absolute -top-40 left-1/2 h-80 w-[720px] -translate-x-1/2 rounded-full bg-cyan/15 blur-[100px]"
+        className="pointer-events-none absolute -top-40 left-1/2 h-80 w-[min(720px,140vw)] -translate-x-1/2 rounded-full bg-cyan/15 blur-[100px]"
       />
       <div className="relative mx-auto max-w-7xl px-6 py-16">
         <div className="grid grid-cols-1 gap-12 md:grid-cols-2 lg:grid-cols-4">

@@ -204,7 +204,7 @@ export default function DemoPage() {
     <div className="relative">
       <div aria-hidden className="pointer-events-none absolute inset-0 -z-10 overflow-hidden">
         <div className="grid-bg absolute inset-x-0 top-0 h-[460px] opacity-40 [mask-image:linear-gradient(black,transparent)]" />
-        <div className="absolute -top-24 left-1/2 h-72 w-[680px] -translate-x-1/2 rounded-full bg-cyan/10 blur-[110px]" />
+        <div className="absolute -top-24 left-1/2 h-72 w-[min(680px,140vw)] -translate-x-1/2 rounded-full bg-cyan/10 blur-[110px]" />
       </div>
 
       <section className="mx-auto max-w-7xl px-6 pb-8 pt-6 text-center lg:pt-10">

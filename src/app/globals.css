@@ -154,6 +154,30 @@ html.low-tier [class*="backdrop-blur"] {
   94% { opacity: 1; }
   100% { top: calc(100% - 14px); opacity: 0; }
 }
+@keyframes drift-a {
+  0%, 100% { transform: translate(0px, 0px) rotate(-2deg); }
+  50% { transform: translate(10px, -16px) rotate(3deg); }
+}
+@keyframes drift-b {
+  0%, 100% { transform: translate(0px, 0px) rotate(2deg); }
+  50% { transform: translate(-12px, 14px) rotate(-3deg); }
+}
+@keyframes drift-c {
+  0%, 100% { transform: translate(0px, 0px) rotate(1deg); }
+  50% { transform: translate(14px, 10px) rotate(-2deg); }
+}
+@keyframes drift-d {
+  0%, 100% { transform: translate(0px, 0px) rotate(-2deg); }
+  50% { transform: translate(-8px, -18px) rotate(2deg); }
+}
+@keyframes drift-e {
+  0%, 100% { transform: translate(0px, 0px) rotate(3deg); }
+  50% { transform: translate(8px, 12px) rotate(-2deg); }
+}
+@keyframes live-blink {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.25; transform: scale(0.55); }
+}
 
 @property --nav-angle {
   syntax: "<angle>";

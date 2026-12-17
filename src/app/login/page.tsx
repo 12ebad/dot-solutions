@@ -62,7 +62,7 @@ export default function LoginPage() {
     <div className="relative overflow-hidden">
       <div aria-hidden className="pointer-events-none absolute inset-0 -z-10 overflow-hidden">
         <div className="grid-bg absolute inset-0 opacity-40 [mask-image:radial-gradient(ellipse_at_center,black_25%,transparent_75%)]" />
-        <div className="absolute left-1/2 top-10 h-80 w-[720px] -translate-x-1/2 rounded-full bg-cyan/10 blur-[110px]" />
+        <div className="absolute left-1/2 top-10 h-80 w-[min(720px,140vw)] -translate-x-1/2 rounded-full bg-cyan/10 blur-[110px]" />
         <ParticleField className="opacity-60" />
       </div>
 
